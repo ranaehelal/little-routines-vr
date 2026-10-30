@@ -280,6 +280,454 @@
     },
     {
       "components": {
+        "com.iwsdk.components.ContactShadow": {
+          "size": [
+            0.4,
+            0.4
+          ]
+        }
+      },
+      "content": {
+        "asset": "kids-chair",
+        "castShadow": true,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "kids-chair",
+      "name": "Kids Chair",
+      "transform": {
+        "position": [
+          1.8594,
+          0,
+          0.17
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        },
+        "RayInteractable": {},
+        "com.iwsdk.components.ContactShadow": {
+          "size": [
+            0.3,
+            0.25
+          ]
+        }
+      },
+      "content": {
+        "asset": "teddy-bear",
+        "castShadow": true,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "teddy-bear",
+      "name": "Teddy Bear",
+      "transform": {
+        "position": [
+          -0.5,
+          0.012,
+          -0.85
+        ],
+        "rotationDeg": [
+          0,
+          25,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        },
+        "RayInteractable": {},
+        "com.iwsdk.components.ContactShadow": {
+          "size": [
+            0.18,
+            0.14
+          ]
+        }
+      },
+      "content": {
+        "asset": "building-blocks",
+        "castShadow": true,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "building-blocks",
+      "name": "Building Blocks",
+      "transform": {
+        "position": [
+          -0.25,
+          0.012,
+          -0.55
+        ],
+        "rotationDeg": [
+          0,
+          15,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        },
+        "RayInteractable": {},
+        "com.iwsdk.components.ContactShadow": {
+          "size": [
+            0.22,
+            0.28
+          ]
+        }
+      },
+      "content": {
+        "asset": "story-book",
+        "castShadow": true,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "story-book",
+      "name": "Story Book",
+      "transform": {
+        "position": [
+          -0.05,
+          0.012,
+          -1
+        ],
+        "rotationDeg": [
+          0,
+          -20,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        },
+        "RayInteractable": {},
+        "com.iwsdk.components.ContactShadow": {
+          "size": [
+            0.24,
+            0.26
+          ]
+        }
+      },
+      "content": {
+        "asset": "notebook",
+        "castShadow": true,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "notebook",
+      "name": "Notebook",
+      "transform": {
+        "position": [
+          -0.15,
+          0.012,
+          -1.4
+        ],
+        "rotationDeg": [
+          0,
+          35,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        },
+        "RayInteractable": {},
+        "com.iwsdk.components.ContactShadow": {
+          "size": [
+            0.46,
+            0.42
+          ]
+        }
+      },
+      "content": {
+        "asset": "t-shirt",
+        "castShadow": true,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "t-shirt",
+      "name": "T-Shirt",
+      "transform": {
+        "position": [
+          0.6,
+          0.012,
+          -0.5
+        ],
+        "rotationDeg": [
+          0,
+          -15,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "hanging-shirt-coral",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "wardrobe-shirt-coral",
+      "name": "Hanging Shirt coral (in wardrobe)",
+      "transform": {
+        "position": [
+          1.8081,
+          0.935,
+          -2.7491
+        ],
+        "rotationDeg": [
+          0,
+          22,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "hanging-shirt-mint",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "wardrobe-shirt-mint",
+      "name": "Hanging Shirt mint (in wardrobe)",
+      "transform": {
+        "position": [
+          1.9081,
+          0.935,
+          -2.5759
+        ],
+        "rotationDeg": [
+          0,
+          30,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "hanging-shirt-sky",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "wardrobe-shirt-sky",
+      "name": "Hanging Shirt sky (in wardrobe)",
+      "transform": {
+        "position": [
+          2.0081,
+          0.935,
+          -2.4027
+        ],
+        "rotationDeg": [
+          0,
+          38,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "books-row",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "bookshelf-books-row",
+      "name": "Books Row (on shelf)",
+      "transform": {
+        "position": [
+          -0.7263,
+          0.4275,
+          -2.8936
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "books-stack",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "bookshelf-books-stack",
+      "name": "Books Stack (bottom shelf)",
+      "transform": {
+        "position": [
+          -0.396,
+          0.085,
+          -2.8836
+        ],
+        "rotationDeg": [
+          0,
+          8,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "toys-pile",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "toy-box-toys",
+      "name": "Toys Pile (in toy box)",
+      "transform": {
+        "position": [
+          -1.4734,
+          0.09,
+          -0.3914
+        ],
+        "rotationDeg": [
+          0,
+          55,
+          0
+        ],
+        "scale": 0.85
+      }
+    },
+    {
+      "content": {
+        "asset": "desk-lamp",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "desk-lamp",
+      "name": "Desk Lamp",
+      "transform": {
+        "position": [
+          1.8811,
+          0.58,
+          -0.1553
+        ],
+        "rotationDeg": [
+          0,
+          -30,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "alarm-clock",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "alarm-clock",
+      "name": "Alarm Clock",
+      "transform": {
+        "position": [
+          -0.7763,
+          1.1,
+          -2.8936
+        ],
+        "rotationDeg": [
+          0,
+          15,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "wall-clock",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "wall-clock",
+      "name": "Wall Clock",
+      "transform": {
+        "position": [
+          -2.258,
+          1.5,
+          -1.9
+        ],
+        "rotationDeg": [
+          0,
+          90,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        },
+        "RayInteractable": {},
+        "com.iwsdk.components.ContactShadow": {
+          "size": [
+            0.4,
+            0.62
+          ]
+        }
+      },
+      "content": {
+        "asset": "trousers",
+        "castShadow": true,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "trousers",
+      "name": "Trousers",
+      "transform": {
+        "position": [
+          0.72,
+          0.012,
+          -1.3
+        ],
+        "rotationDeg": [
+          0,
+          60,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
         "AudioSource": {
           "maxInstances": 3,
           "playbackMode": "fade-restart",

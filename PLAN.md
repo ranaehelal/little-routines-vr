@@ -239,16 +239,20 @@ Each phase must work and be tested in the emulator before the next one starts.
 
   Decision: locomotion is **on** (`iwsdk.config.json`), with the room floor marked walkable (`LocomotionEnvironment` on the room shell). The child starts on the rug and can walk up to things to see them closer.
 
-### Phase 2 — Interactive Objects
-- [ ] 4. The six items
-- [ ] 5. Make them grabbable (choose the grab style)
-- [ ] 6. Test grabbing, moving and releasing in the emulator
+### Phase 2 — Interactive Objects ✅
+- [x] 4. The six items (placeholder models from Poly Pizza in `public/models/`)
+- [x] 5. Make them grabbable (choose the grab style)
+- [x] 6. Test grabbing, moving and releasing in the emulator
+
+  Decision: `DistanceGrabbable` (ray grab with the trigger or a pinch), so the child doesn't need to bend down to the floor.
 
 ### Phase 3 — Placement System
 - [ ] 7. Components: `RoomItem` and `Destination`
 - [ ] 8. A drop zone for each storage place
 - [ ] 9. `PlacementSystem`: the check at the moment of release
 - [ ] 10. Test the correct and the wrong case
+
+  Idea: when an item is put away correctly, swap it for its tidy version (e.g. `trousers` → `folded-trousers` and `t-shirt` → `folded-t-shirt` on the wardrobe shelf).
 
 ### Phase 4 — Gameplay
 - [ ] 11. Welcome panel and the Let's Start button

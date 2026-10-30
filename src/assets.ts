@@ -28,6 +28,12 @@ function stockAssetUrl(assetId: string, fileName: string): string {
   return `${stockAssetBase}/${assetId}/${fileName}`;
 }
 
+const model = (fileName: string, name: string) => ({
+  url: publicAssetUrl(`models/${fileName}`),
+  type: AssetType.GLTF,
+  name,
+});
+
 const uikitml = (fileName: string, name: string) => ({
   url: publicAssetUrl(`ui/${fileName}`),
   type: AssetType.UIKitML,
@@ -42,6 +48,28 @@ export default defineAssets({
   'toy-box': createToyBox(),
   bookshelf: createBookshelf(),
   wardrobe: createWardrobe(),
+  // Items the child tidies up (placeholder models, see public/models/CREDITS.md)
+  'teddy-bear': model('teddy-bear.glb', 'Teddy Bear'),
+  'building-blocks': model('building-blocks.glb', 'Building Blocks'),
+  'story-book': model('story-book.glb', 'Story Book'),
+  notebook: model('notebook.glb', 'Notebook'),
+  't-shirt': model('t-shirt.glb', 'T-Shirt'),
+  trousers: model('trousers.glb', 'Trousers'),
+  // Tidy versions, shown once the child puts the clothes away (Phase 3)
+  'folded-t-shirt': model('folded-t-shirt.glb', 'Folded T-Shirt'),
+  'folded-trousers': model('folded-trousers.glb', 'Folded Trousers'),
+  // Already tidy: decor that sits inside the storage pieces
+  'hanging-shirt-coral': model('hanging-shirt-coral.glb', 'Hanging Shirt (coral)'),
+  'hanging-shirt-mint': model('hanging-shirt-mint.glb', 'Hanging Shirt (mint)'),
+  'hanging-shirt-sky': model('hanging-shirt-sky.glb', 'Hanging Shirt (sky)'),
+  'books-row': model('books-row.glb', 'Books Row'),
+  'books-stack': model('books-stack.glb', 'Books Stack'),
+  'toys-pile': model('toys-pile.glb', 'Toys Pile'),
+  // Room decor
+  'desk-lamp': model('desk-lamp.glb', 'Desk Lamp'),
+  'alarm-clock': model('alarm-clock.glb', 'Alarm Clock'),
+  'kids-chair': model('kids-chair.glb', 'Kids Chair'),
+  'wall-clock': model('wall-clock.glb', 'Wall Clock'),
   // Kept from the starter: the robot may become the companion character.
   robot: {
     url: stockAssetUrl('robot', 'robot.gltf'),

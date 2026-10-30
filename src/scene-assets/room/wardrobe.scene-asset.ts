@@ -1,6 +1,6 @@
 /**
  * Storage: the lavender wardrobe. Open front with both doors swung wide, a
- * hanging rail with two empty hangers above, and a shelf at reach height for
+ * hanging rail above (the shirts on it are a separate model), and a shelf at reach height for
  * folded clothes (DropPoint).
  */
 
@@ -19,28 +19,6 @@ function openDoor(side: -1 | 1, doorW: number, doorH: number, hingeX: number, hi
   // frame the opening without blocking anything placed beside the wardrobe.
   hinge.rotation.y = (side * 5 * Math.PI) / 6;
   return hinge;
-}
-
-/** A plain hanger hooked over the rail: hook, neck, two sloping arms, a bar. */
-function hanger(x: number, railY: number, z: number): Group {
-  const span = 0.28;
-  const drop = 0.07;
-  const armLength = Math.hypot(span / 2, drop);
-  const armTilt = Math.atan2(drop, span / 2);
-  const shoulderY = railY - 0.052 - drop / 2;
-  const hook = part('Hook', { type: 'torus', radius: 0.022, tube: 0.004, radialSegments: 6, tubularSegments: 24, arcDeg: 270 }, railMetal, 0, railY, 0);
-  const neck = part('Neck', { type: 'cylinder', radius: 0.004, height: 0.03, segments: 8 }, railMetal, 0, railY - 0.037, 0);
-  const leftArm = part('LeftArm', { type: 'cylinder', radius: 0.006, height: armLength, segments: 8 }, wardrobeInside, -span / 4, shoulderY, 0);
-  leftArm.rotation.z = -(Math.PI / 2 - armTilt); // rises from the left tip to the neck
-  const rightArm = part('RightArm', { type: 'cylinder', radius: 0.006, height: armLength, segments: 8 }, wardrobeInside, span / 4, shoulderY, 0);
-  rightArm.rotation.z = Math.PI / 2 - armTilt;
-  const bar = part('Bar', { type: 'cylinder', radius: 0.005, height: span, segments: 8 }, wardrobeInside, 0, railY - 0.052 - drop, 0);
-  bar.rotation.z = Math.PI / 2; // lie along X
-  const group = named('Hanger', hook, neck, leftArm, rightArm, bar);
-  group.position.set(x, 0, z);
-  // Turn it to run front to back, across the rail, like a real hanger
-  group.rotation.y = Math.PI / 2;
-  return group;
 }
 
 export function createWardrobe(width = 0.9, depth = 0.45, height = 1.4): Group {
@@ -67,7 +45,7 @@ export function createWardrobe(width = 0.9, depth = 0.45, height = 1.4): Group {
 
   const rail = part('Rail', { type: 'cylinder', radius: 0.012, height: innerW, segments: 16 }, railMetal, 0, railY, -0.02);
   rail.rotation.z = Math.PI / 2; // lie along X between the sides
-  const hanging = named('Hanging', rail, hanger(-0.16, railY, -0.02), hanger(0.17, railY, -0.02));
+  const hanging = named('Hanging', rail);
 
   // Doors reach down to 1 cm above the floor, so they don't look like they float
   const doorBase = 0.01;
