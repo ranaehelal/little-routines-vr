@@ -67,11 +67,13 @@ export function createWardrobe(width = 0.9, depth = 0.45, height = 1.4): Group {
   rail.rotation.z = Math.PI / 2; // lie along X between the sides
   const hanging = named('Hanging', rail, hanger(-0.16, railY, -0.02), hanger(0.17, railY, -0.02));
 
-  const doorH = height - plinthH - 0.04;
+  // Doors reach down to 1 cm above the floor, so they don't look like they float
+  const doorBase = 0.01;
+  const doorH = height - t - doorBase - 0.01;
   const doors = named(
     'Doors',
-    openDoor(-1, halfW, doorH, -halfW, halfD + 0.011, plinthH + 0.02),
-    openDoor(1, halfW, doorH, halfW, halfD + 0.011, plinthH + 0.02),
+    openDoor(-1, halfW, doorH, -halfW, halfD + 0.011, doorBase),
+    openDoor(1, halfW, doorH, halfW, halfD + 0.011, doorBase),
   );
 
   return named('Wardrobe', carcass, shelf, hanging, doors, dropPoint(0, shelfY + 0.0125, 0.02));
