@@ -1,4 +1,4 @@
-/** Remembers where an item was picked up, and glides it back there. */
+/** Remembers where an item started, and glides it back there. */
 
 import { Object3D, Quaternion, Vector3 } from '@iwsdk/core';
 
@@ -24,6 +24,13 @@ export class GoHome {
 
   stop(): void {
     this.t = -1;
+  }
+
+  /** Jump straight home (for Play Again). */
+  snap(): void {
+    this.t = -1;
+    this.object.position.copy(this.home);
+    this.object.quaternion.copy(this.homeTurn);
   }
 
   /** Move a little closer to home; called every frame. */

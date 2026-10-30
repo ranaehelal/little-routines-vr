@@ -342,7 +342,7 @@
     {
       "components": {
         "DistanceGrabbable": {
-          "movementMode": "MoveFromTarget"
+          "movementMode": "MoveTowardsTarget"
         },
         "RayInteractable": {},
         "RoomItem": {
@@ -381,7 +381,7 @@
     {
       "components": {
         "DistanceGrabbable": {
-          "movementMode": "MoveFromTarget"
+          "movementMode": "MoveTowardsTarget"
         },
         "RayInteractable": {},
         "RoomItem": {
@@ -420,7 +420,7 @@
     {
       "components": {
         "DistanceGrabbable": {
-          "movementMode": "MoveFromTarget"
+          "movementMode": "MoveTowardsTarget"
         },
         "RayInteractable": {},
         "RoomItem": {
@@ -459,7 +459,7 @@
     {
       "components": {
         "DistanceGrabbable": {
-          "movementMode": "MoveFromTarget"
+          "movementMode": "MoveTowardsTarget"
         },
         "RayInteractable": {},
         "RoomItem": {
@@ -498,7 +498,7 @@
     {
       "components": {
         "DistanceGrabbable": {
-          "movementMode": "MoveFromTarget"
+          "movementMode": "MoveTowardsTarget"
         },
         "RayInteractable": {},
         "RoomItem": {
@@ -790,7 +790,7 @@
     {
       "components": {
         "DistanceGrabbable": {
-          "movementMode": "MoveFromTarget"
+          "movementMode": "MoveTowardsTarget"
         },
         "RayInteractable": {},
         "RoomItem": {
@@ -862,11 +862,11 @@
         "RayInteractable": {}
       },
       "content": {
-        "asset": "welcome-panel",
+        "asset": "mission-panel",
         "type": "asset"
       },
-      "id": "welcome-panel",
-      "name": "Welcome Panel",
+      "id": "mission-panel",
+      "name": "Mission Panel",
       "transform": {
         "position": [
           -0.45,
