@@ -24,6 +24,8 @@ export const blanketWool = paint('blanket', '#A9C8E5', 0.95);
 export const deskWood = paint('desk-wood', '#E2CDAA', 0.75);
 export const potClay = paint('pot', '#E7A98A', 0.8);
 export const leafGreen = paint('leaf', '#8FBF95', 0.9);
+export const leafDark = paint('leaf-dark', '#5F9470', 0.8);
+export const soilBrown = paint('soil', '#6E5444', 1);
 
 // Storage pieces: yellow toy box, green bookshelf, lavender wardrobe
 export const toyBoxPaint = paint('toy-box', '#F4D88C', 0.7);

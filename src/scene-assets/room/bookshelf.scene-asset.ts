@@ -5,8 +5,9 @@
  */
 
 import { Group } from '@iwsdk/core';
-import { leafGreen, potClay, shelfBack, shelfPaint } from './palette.js';
-import { board, dropPoint, named, part } from '../shared/parts.js';
+import { shelfBack, shelfPaint } from './palette.js';
+import { createPottedPlant } from './plant.js';
+import { board, dropPoint, named } from '../shared/parts.js';
 
 export function createBookshelf(width = 0.8, depth = 0.3, height = 1.1): Group {
   const t = 0.025; // board thickness
@@ -40,11 +41,8 @@ export function createBookshelf(width = 0.8, depth = 0.3, height = 1.1): Group {
     board('UpperShelf', [innerW, t, depth - 0.012], shelfPaint, 0, shelf2, 0.006, 0.008),
   );
 
-  const plant = named(
-    'Plant',
-    part('Pot', { type: 'cylinder', radiusTop: 0.06, radiusBottom: 0.045, height: 0.1, segments: 24 }, potClay, halfW - 0.13, height + 0.05, 0),
-    part('Leaves', { type: 'sphere', radius: 0.08, segments: 16 }, leafGreen, halfW - 0.13, height + 0.16, 0),
-  );
+  const plant = createPottedPlant();
+  plant.position.set(halfW - 0.14, height, 0);
 
   return named('Bookshelf', carcass, shelves, plant, dropPoint(0, shelf2 + t / 2, 0.01));
 }
