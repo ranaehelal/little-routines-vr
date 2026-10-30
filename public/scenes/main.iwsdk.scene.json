@@ -73,6 +73,11 @@
   },
   "nodes": [
     {
+      "components": {
+        "com.iwsdk.components.LocomotionEnvironment": {
+          "type": "static"
+        }
+      },
       "content": {
         "asset": "room-shell",
         "receiveShadow": true,
