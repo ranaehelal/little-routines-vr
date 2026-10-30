@@ -34,3 +34,4 @@ export const shelfBack = paint('shelf-back', '#E8F2EB', 0.85);
 export const wardrobePaint = paint('wardrobe', '#D7CBE9', 0.75);
 export const wardrobeInside = paint('wardrobe-inside', '#F3EEF8', 0.85);
 export const railMetal = paint('rail', '#B7BAC4', 0.35);
+export const knobBrass = paint('knob', '#E8B95E', 0.65);

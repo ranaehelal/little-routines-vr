@@ -2,7 +2,7 @@
 
 import { Group } from '@iwsdk/core';
 import { bedWood, blanketWool, linen } from './palette.js';
-import { board, fourLegs, named } from './parts.js';
+import { board, fourLegs, named } from '../shared/parts.js';
 
 export function createKidsBed(width = 0.95, length = 1.9): Group {
   const halfL = length / 2;

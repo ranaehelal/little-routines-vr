@@ -2,7 +2,7 @@
 
 import { Group } from '@iwsdk/core';
 import { deskWood, potClay } from './palette.js';
-import { board, fourLegs, named, part } from './parts.js';
+import { board, fourLegs, named, part } from '../shared/parts.js';
 
 export function createKidsDesk(width = 0.9, depth = 0.5, height = 0.58): Group {
   const topT = 0.035;

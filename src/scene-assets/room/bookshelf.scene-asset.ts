@@ -6,7 +6,7 @@
 
 import { Group } from '@iwsdk/core';
 import { leafGreen, potClay, shelfBack, shelfPaint } from './palette.js';
-import { board, dropPoint, named, part } from './parts.js';
+import { board, dropPoint, named, part } from '../shared/parts.js';
 
 export function createBookshelf(width = 0.8, depth = 0.3, height = 1.1): Group {
   const t = 0.025; // board thickness

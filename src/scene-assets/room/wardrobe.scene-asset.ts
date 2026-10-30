@@ -5,14 +5,14 @@
  */
 
 import { Group } from '@iwsdk/core';
-import { railMetal, toyBoxTrim, wardrobeInside, wardrobePaint } from './palette.js';
-import { board, dropPoint, named, part } from './parts.js';
+import { knobBrass, railMetal, wardrobeInside, wardrobePaint } from './palette.js';
+import { board, dropPoint, named, part } from '../shared/parts.js';
 
 /** One door opened on its hinge; `side` is -1 (left) or 1 (right). */
 function openDoor(side: -1 | 1, doorW: number, doorH: number, hingeX: number, hingeZ: number, baseY: number): Group {
   const t = 0.022;
   const door = board('Door', [doorW, doorH, t], wardrobePaint, (-side * doorW) / 2, baseY + doorH / 2, 0, 0.01);
-  const knob = part('Knob', { type: 'sphere', radius: 0.02, segments: 12 }, toyBoxTrim, -side * (doorW - 0.06), baseY + doorH * 0.5, t / 2 + 0.015);
+  const knob = part('Knob', { type: 'sphere', radius: 0.02, segments: 12 }, knobBrass, -side * (doorW - 0.06), baseY + doorH * 0.5, t / 2 + 0.015);
   const hinge = named(side < 0 ? 'LeftDoor' : 'RightDoor', door, knob);
   hinge.position.set(hingeX, 0, hingeZ);
   // Swung 150 degrees about the hinge: folded out to the sides so the doors

@@ -6,7 +6,7 @@
 
 import { Group } from '@iwsdk/core';
 import { recessShade, toyBoxPaint, toyBoxTrim } from './palette.js';
-import { board, dropPoint, named, part } from './parts.js';
+import { board, dropPoint, named, part } from '../shared/parts.js';
 
 export function createToyBox(width = 0.6, depth = 0.4, height = 0.35): Group {
   const t = 0.025; // board thickness

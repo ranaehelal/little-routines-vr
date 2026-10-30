@@ -1,6 +1,7 @@
 /**
- * Building blocks shared by every piece of room furniture: a named mesh, a
- * softly rounded board, a group, and the empty `DropPoint` marker.
+ * Building blocks shared by every procedural shape (the room furniture now,
+ * the items the child picks up later): a named mesh, a softly rounded board,
+ * a group, four legs, and the empty `DropPoint` marker.
  *
  * Every piece uses +Y up and +Z forward (its open side faces the child), with
  * the origin on the floor at the centre of its footprint.

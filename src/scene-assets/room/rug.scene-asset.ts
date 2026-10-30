@@ -2,7 +2,7 @@
 
 import { Group } from '@iwsdk/core';
 import { rugWool, trimPaint } from './palette.js';
-import { named, part } from './parts.js';
+import { named, part } from '../shared/parts.js';
 
 export function createRug(radius = 0.95): Group {
   return named(
