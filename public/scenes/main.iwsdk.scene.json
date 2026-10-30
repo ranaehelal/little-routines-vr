@@ -130,6 +130,16 @@
             0.75,
             0.55
           ]
+        },
+        "Destination": {
+          "lift": 0.12,
+          "margin": 0.45,
+          "place": "ToyBox",
+          "size": [
+            0.6,
+            0.6,
+            0.4
+          ]
         }
       },
       "content": {
@@ -161,6 +171,16 @@
             0.95,
             0.45
           ]
+        },
+        "Destination": {
+          "lift": 0.0,
+          "margin": 0.45,
+          "place": "Bookshelf",
+          "size": [
+            0.8,
+            1.1,
+            0.3
+          ]
         }
       },
       "content": {
@@ -191,6 +211,16 @@
           "size": [
             1.1,
             0.65
+          ]
+        },
+        "Destination": {
+          "lift": 0.0,
+          "margin": 0.45,
+          "place": "Wardrobe",
+          "size": [
+            0.9,
+            1.4,
+            0.45
           ]
         }
       },
@@ -315,6 +345,10 @@
           "movementMode": "MoveFromTarget"
         },
         "RayInteractable": {},
+        "RoomItem": {
+          "place": "ToyBox",
+          "tidyVersion": ""
+        },
         "com.iwsdk.components.ContactShadow": {
           "size": [
             0.3,
@@ -350,6 +384,10 @@
           "movementMode": "MoveFromTarget"
         },
         "RayInteractable": {},
+        "RoomItem": {
+          "place": "ToyBox",
+          "tidyVersion": ""
+        },
         "com.iwsdk.components.ContactShadow": {
           "size": [
             0.18,
@@ -385,6 +423,10 @@
           "movementMode": "MoveFromTarget"
         },
         "RayInteractable": {},
+        "RoomItem": {
+          "place": "Bookshelf",
+          "tidyVersion": ""
+        },
         "com.iwsdk.components.ContactShadow": {
           "size": [
             0.22,
@@ -420,6 +462,10 @@
           "movementMode": "MoveFromTarget"
         },
         "RayInteractable": {},
+        "RoomItem": {
+          "place": "Bookshelf",
+          "tidyVersion": ""
+        },
         "com.iwsdk.components.ContactShadow": {
           "size": [
             0.24,
@@ -455,6 +501,10 @@
           "movementMode": "MoveFromTarget"
         },
         "RayInteractable": {},
+        "RoomItem": {
+          "place": "Wardrobe",
+          "tidyVersion": "Folded T-Shirt (tidy)"
+        },
         "com.iwsdk.components.ContactShadow": {
           "size": [
             0.46,
@@ -548,6 +598,52 @@
         "rotationDeg": [
           0,
           38,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "folded-t-shirt",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "tidy-folded-t-shirt",
+      "name": "Folded T-Shirt (tidy)",
+      "transform": {
+        "position": [
+          1.7908,
+          0.7325,
+          -2.7391
+        ],
+        "rotationDeg": [
+          0,
+          -60,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "folded-trousers",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "tidy-folded-trousers",
+      "name": "Folded Trousers (tidy)",
+      "transform": {
+        "position": [
+          1.9908,
+          0.7325,
+          -2.3927
+        ],
+        "rotationDeg": [
+          0,
+          -60,
           0
         ],
         "scale": 1
@@ -697,6 +793,10 @@
           "movementMode": "MoveFromTarget"
         },
         "RayInteractable": {},
+        "RoomItem": {
+          "place": "Wardrobe",
+          "tidyVersion": "Folded Trousers (tidy)"
+        },
         "com.iwsdk.components.ContactShadow": {
           "size": [
             0.4,

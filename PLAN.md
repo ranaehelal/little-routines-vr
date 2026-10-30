@@ -246,13 +246,13 @@ Each phase must work and be tested in the emulator before the next one starts.
 
   Decision: `DistanceGrabbable` (ray grab with the trigger or a pinch), so the child doesn't need to bend down to the floor.
 
-### Phase 3 — Placement System
-- [ ] 7. Components: `RoomItem` and `Destination`
-- [ ] 8. A drop zone for each storage place
-- [ ] 9. `PlacementSystem`: the check at the moment of release
-- [ ] 10. Test the correct and the wrong case
+### Phase 3 — Placement System ✅
+- [x] 7. Components: `RoomItem` and `Destination` ([src/room-item.ts](src/room-item.ts))
+- [x] 8. A drop zone for each storage place (the piece's size plus 45 cm around it)
+- [x] 9. `PlacementSystem`: the check at the moment of release ([src/placement.ts](src/placement.ts))
+- [x] 10. Test the correct and the wrong case
 
-  Idea: when an item is put away correctly, swap it for its tidy version (e.g. `trousers` → `folded-trousers` and `t-shirt` → `folded-t-shirt` on the wardrobe shelf).
+  When an item is put away correctly, it swaps to its tidy version (e.g. `trousers` → `folded-trousers` and `t-shirt` → `folded-t-shirt` on the wardrobe shelf).
 
 ### Phase 4 — Gameplay
 - [ ] 11. Welcome panel and the Let's Start button
