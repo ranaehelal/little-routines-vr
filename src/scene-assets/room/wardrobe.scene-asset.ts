@@ -38,6 +38,8 @@ function hanger(x: number, railY: number, z: number): Group {
   bar.rotation.z = Math.PI / 2; // lie along X
   const group = named('Hanger', hook, neck, leftArm, rightArm, bar);
   group.position.set(x, 0, z);
+  // Turn it to run front to back, across the rail, like a real hanger
+  group.rotation.y = Math.PI / 2;
   return group;
 }
 

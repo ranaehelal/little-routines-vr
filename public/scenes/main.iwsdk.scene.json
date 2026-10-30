@@ -199,9 +199,9 @@
       "name": "Wardrobe",
       "transform": {
         "position": [
-          1.8688,
+          1.8908,
           0,
-          -0.3597
+          -2.5659
         ],
         "rotationDeg": [
           0,
@@ -230,7 +230,7 @@
       "name": "Bed",
       "transform": {
         "position": [
-          -1.643,
+          -1.7361,
           0,
           -2.0798
         ],
@@ -261,13 +261,13 @@
       "name": "Desk",
       "transform": {
         "position": [
-          1.4,
+          1.9929,
           0,
-          -2.78
+          -0.2122
         ],
         "rotationDeg": [
           0,
-          0,
+          -90,
           0
         ],
         "scale": 1
@@ -316,9 +316,9 @@
       "name": "Welcome Panel",
       "transform": {
         "position": [
-          0,
+          -0.45,
           1.85,
-          -3
+          -3.18
         ],
         "rotationDeg": [
           -4,

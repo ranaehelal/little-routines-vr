@@ -6,19 +6,13 @@
  */
 
 import { AssetType, defineAssets } from '@iwsdk/core';
-import {
-  createGallerySet,
-  createSideboardSet,
-} from './scene-assets/decor.scene-asset.js';
-import {
-  createGraphiteCube,
-  createGraphiteGem,
-  createGraphiteKnot,
-  createGraphiteRing,
-  createPlinth,
-  createStage,
-  createStudioFloor,
-} from './scene-assets/studio.scene-asset.js';
+import { createKidsBed } from './scene-assets/room/bed.scene-asset.js';
+import { createBookshelf } from './scene-assets/room/bookshelf.scene-asset.js';
+import { createKidsDesk } from './scene-assets/room/desk.scene-asset.js';
+import { createRoomShell } from './scene-assets/room/room-shell.scene-asset.js';
+import { createRug } from './scene-assets/room/rug.scene-asset.js';
+import { createToyBox } from './scene-assets/room/toy-box.scene-asset.js';
+import { createWardrobe } from './scene-assets/room/wardrobe.scene-asset.js';
 
 const publicAssetUrl = (filePath: string): string =>
   `${import.meta.env.BASE_URL}${filePath.replace(/^\/+/u, '')}`;
@@ -41,15 +35,14 @@ const uikitml = (fileName: string, name: string) => ({
 });
 
 export default defineAssets({
-  'studio-floor': createStudioFloor(),
-  stage: createStage(),
-  plinth: createPlinth(),
-  'graphite-cube': createGraphiteCube(),
-  'graphite-gem': createGraphiteGem(),
-  'graphite-knot': createGraphiteKnot(),
-  'graphite-ring': createGraphiteRing(),
-  'gallery-set': createGallerySet(),
-  'sideboard-set': createSideboardSet(),
+  'room-shell': createRoomShell(),
+  rug: createRug(),
+  'kids-bed': createKidsBed(),
+  'kids-desk': createKidsDesk(),
+  'toy-box': createToyBox(),
+  bookshelf: createBookshelf(),
+  wardrobe: createWardrobe(),
+  // Kept from the starter: the robot may become the companion character.
   robot: {
     url: stockAssetUrl('robot', 'robot.gltf'),
     type: AssetType.GLTF,
@@ -57,7 +50,4 @@ export default defineAssets({
     priority: 'lazy',
   },
   'welcome-panel': uikitml('welcome.uikitml', 'Welcome Panel'),
-  'label-grab': uikitml('label-grab.uikitml', 'Grab Label'),
-  'label-select': uikitml('label-select.uikitml', 'Select Label'),
-  'label-spin': uikitml('label-spin.uikitml', 'Spin Label'),
 });
