@@ -12,9 +12,8 @@ import {
   UnsignedByteType,
 } from '@iwsdk/core';
 
-/** sRGB texture from RGBA pixels, filtered like an image texture. */
+/** Turn the pixel numbers into a picture that stays smooth from far away. */
 function pixelTexture(size: number, pixels: Uint8Array): DataTexture {
-  // Turn the numbers into a picture; the other lines keep it smooth from far away
   const texture = new DataTexture(pixels, size, size, RGBAFormat, UnsignedByteType);
   texture.colorSpace = SRGBColorSpace;
   texture.magFilter = LinearFilter;
@@ -25,51 +24,81 @@ function pixelTexture(size: number, pixels: Uint8Array): DataTexture {
   return texture;
 }
 
+/** The same "random" number (between -1 and 1) every time for the same grid point. */
+function randomAt(ix: number, iy: number, seed: number): number {
+  let h = (Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(seed, 1442695041)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h ^= h >>> 16;
+  return ((h >>> 0) / 4294967295) * 2 - 1;
+}
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/**
+ * Smooth noise (value noise): random heights on a grid of whole numbers,
+ * blended softly between the 4 corners of each square.
+ */
+function smoothNoise(u: number, v: number, seed: number): number {
+  const ix = Math.floor(u);
+  const iy = Math.floor(v);
+  const fx = u - ix;
+  const fy = v - iy;
+  const sx = fx * fx * (3 - 2 * fx);
+  const sy = fy * fy * (3 - 2 * fy);
+  const top = lerp(randomAt(ix, iy, seed), randomAt(ix + 1, iy, seed), sx);
+  const bottom = lerp(randomAt(ix, iy + 1, seed), randomAt(ix + 1, iy + 1, seed), sx);
+  return lerp(top, bottom, sy);
+}
+
 /**
  * One tile of floor: four planks across, each with its own tone, a staggered
- * end joint and faint grain. The room shell repeats this tile across the floor.
+ * end joint and wood grain running along the board. The room shell repeats
+ * this tile across the floor.
  */
 export function createPlankTexture(size = 256): DataTexture {
-  // The picture is 256 x 256 pixels, split into 4 planks of 64 pixels each
+  // Settings: 4 planks per picture, a tone for each plank, where each plank
+  // ends, and the light beige wood colour
   const plankWidth = size / 4;
-  // Each plank is a little lighter or darker (plus = lighter, minus = darker)
   const tones = [0, 7, -5, 3];
-  // Where each plank ends, as a fraction of its length (different for each plank)
   const jointOffsets = [0.15, 0.62, 0.38, 0.86];
-  // The basic wood colour (light beige): red 219, green 196, blue 162
   const base = [0xdb, 0xc4, 0xa2];
 
-  // Room for every pixel: 4 numbers each (red, green, blue, opacity)
+  // Visit every pixel (each one is 4 numbers: red, green, blue, opacity)
   const pixels = new Uint8Array(size * size * 4);
-  // Visit every pixel: y = row, x = column
   for (let y = 0; y < size; y += 1) {
     for (let x = 0; x < size; x += 1) {
 
-      // Which plank is this pixel in? (0, 1, 2 or 3)
+      // Plank sides: which plank this is, and the dark line between planks
       const plank = Math.floor(x / plankWidth);
-      // The first 2 pixels of each plank are the dark line between planks
-      const sideSeam = x % plankWidth < 2;
+      const across = x % plankWidth;
+      const sideSeam = across < 2;
 
-      // Which row does this plank end on?
+      // Plank ends: how far along its board this pixel is, and the dark end line
       const joint = Math.floor(jointOffsets[plank] * size);
-      // Is this pixel on that end line? (% wraps the count around, so it never goes negative)
-      const endSeam = (y - joint + size) % size < 2;
+      const along = (y - joint + size) % size;
+      const endSeam = along < 2;
 
-      // Wood grain: a small wave that makes the colour go up and down by 3
-      const grain = Math.sin((y + plank * 37) * 0.21) * 3;
-      // How much to change the colour: 26 darker on a line, otherwise plank tone + grain
+      // Wood grain: sawtooth( g * (x + k * noise) ), with the noise stretched
+      // along the board so the lines run lengthwise and wobble gently
+      const seed = plank * 7;
+      const noise =
+        smoothNoise(across * 0.06, along * 0.012, seed + 1) +
+        0.5 * smoothNoise(across * 0.12, along * 0.03, seed + 2);
+      const t = (across + 9 * noise) / 7;
+      const ring = t - Math.floor(t);
+      const streak = -10 * ring ** 5;
+      const patches = 3 * smoothNoise(across * 0.03, along * 0.006, seed + 3);
+      const grain = streak + patches + 2;
+
+      // Colour: lines are 26 darker, the rest is plank tone + grain,
+      // kept between 0 and 255 and fully solid
       const shade = sideSeam || endSeam ? -26 : tones[plank] + grain;
-
-      // Where this pixel's 4 numbers start inside `pixels`
       const index = (y * size + x) * 4;
-      // Red, green, blue = basic colour + change, kept between 0 and 255
       for (let channel = 0; channel < 3; channel += 1) {
         pixels[index + channel] = Math.max(0, Math.min(255, Math.round(base[channel] + shade)));
       }
-      // Opacity: 255 means fully solid
       pixels[index + 3] = 255;
     }
   }
-  // Turn all these numbers into the floor picture
   return pixelTexture(size, pixels);
 }
