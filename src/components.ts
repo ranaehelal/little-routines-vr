@@ -7,6 +7,6 @@
 
 import { defineComponents } from '@iwsdk/core';
 import { Robot } from './robot-component.js';
-import { Destination, RoomItem } from './room-item.js';
+import { Destination, RoomItem } from './tidy/room-item.js';
 
 export default defineComponents([Robot, RoomItem, Destination]);
