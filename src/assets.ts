@@ -77,5 +77,5 @@ export default defineAssets({
     name: 'Robot',
     priority: 'lazy',
   },
-  'welcome-panel': uikitml('welcome.uikitml', 'Welcome Panel'),
+  'mission-panel': uikitml('mission.uikitml', 'Mission Panel'),
 });

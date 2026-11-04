@@ -254,11 +254,11 @@ Each phase must work and be tested in the emulator before the next one starts.
 
   When an item is put away correctly, it swaps to its tidy version (e.g. `trousers` → `folded-trousers` and `t-shirt` → `folded-t-shirt` on the wardrobe shelf).
 
-### Phase 4 — Gameplay
-- [ ] 11. Welcome panel and the Let's Start button
-- [ ] 12. `MissionSystem`: toys, then books, then clothes
-- [ ] 13. Transitions between missions and the companion's lines
-- [ ] 14. Completion screen with Play Again and Exit
+### Phase 4 — Gameplay ✅
+- [x] 11. Welcome panel and the Let's Start button ([public/ui/mission.uikitml](public/ui/mission.uikitml), a card beside the robot)
+- [x] 12. `MissionSystem`: toys, then books, then clothes ([src/mission/](src/mission/))
+- [x] 13. Transitions between missions and the companion's lines (praise after each item, next mission 2 s later)
+- [x] 14. Completion screen with Play Again and Exit
 
 ### Phase 5 — Adaptive Support
 - [ ] 15. Feedback UI

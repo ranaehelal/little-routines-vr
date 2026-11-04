@@ -869,16 +869,16 @@
       "name": "Mission Panel",
       "transform": {
         "position": [
-          -0.45,
-          1.85,
-          -3.18
+          0.25,
+          1.6,
+          -2.1
         ],
         "rotationDeg": [
-          -4,
           0,
+          -7,
           0
         ],
-        "scale": 0.3
+        "scale": 0.24
       }
     },
     {

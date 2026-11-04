@@ -1,0 +1,143 @@
+<!--
+  The companion's speech card: welcome, the three missions, and the end screen.
+  MissionSystem (src/mission/mission-system.ts) fills the text, changes the
+  colour of each mission and shows or hides parts by id.
+  The card has its own light background, so text is always dark.
+-->
+<style>
+  .card {
+    flex-direction: column;
+    gap: 18px;
+    width: 540px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+    padding-left: 30px;
+    padding-right: 30px;
+    background-color: #fffdf6;
+    border-radius: 40px;
+    border-width: 8px;
+    border-color: #5bb8f5;
+  }
+
+  .header-text {
+    flex-direction: column;
+    flex-shrink: 1;
+    gap: 4px;
+  }
+
+  .eyebrow {
+    color: #6a6f78;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .title {
+    color: #22252b;
+    font-size: 44px;
+    font-weight: 700;
+  }
+
+  .message {
+    color: #3a3d44;
+    font-size: 28px;
+  }
+
+  .progress {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+    background-color: #e6e8ec;
+  }
+
+  .progress-text {
+    color: #6a6f78;
+    font-size: 20px;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+
+  .buttons {
+    flex-direction: row;
+    gap: 14px;
+  }
+
+  .button {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    height: 70px;
+    padding-left: 28px;
+    padding-right: 30px;
+    border-radius: 35px;
+    cursor: pointer;
+  }
+
+  .button-icon {
+    width: 30px;
+    height: 30px;
+    color: #ffffff;
+  }
+
+  .button-label {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .go {
+    background-color: #ff8a3d;
+  }
+
+  .again {
+    background-color: #3dbe6b;
+  }
+
+  .vr {
+    background-color: #3d8bff;
+  }
+
+  .quiet {
+    background-color: #e6e8ec;
+  }
+
+  .quiet-text {
+    color: #3a3d44;
+  }
+</style>
+<div id="card" class="card">
+  <div class="header-text">
+    <div id="eyebrow" class="eyebrow">CLEAN UP MY ROOM</div>
+    <div id="title" class="title">Good morning!</div>
+  </div>
+  <div id="message" class="message">Are you ready to clean your room?</div>
+  <div id="progress" class="progress" style="display: none">
+    <div id="dot-1" class="dot"></div>
+    <div id="dot-2" class="dot"></div>
+    <div id="progress-text" class="progress-text">0 of 2 done</div>
+  </div>
+  <div class="buttons">
+    <div id="start-button" class="button go">
+      <Play class="button-icon"></Play>
+      <div class="button-label">Let's Start!</div>
+    </div>
+    <div id="again-button" class="button again" style="display: none">
+      <RotateCcw class="button-icon"></RotateCcw>
+      <div class="button-label">Play Again</div>
+    </div>
+    <div id="end-button" class="button quiet" style="display: none">
+      <LogOut class="button-icon quiet-text"></LogOut>
+      <div class="button-label quiet-text">Exit</div>
+    </div>
+    <div id="xr-button" class="button vr">
+      <RectangleGoggles class="button-icon"></RectangleGoggles>
+      <div class="button-label">Enter VR</div>
+    </div>
+  </div>
+</div>
