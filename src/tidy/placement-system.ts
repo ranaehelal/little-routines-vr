@@ -4,8 +4,8 @@
  * - anywhere else: glide it calmly back (see go-home.ts).
  */
 
-import { createSystem, DistanceGrabbable, Grabbed, Object3D, RayInteractable, type Entity } from '@iwsdk/core';
-import { isInDropZone } from './drop-zone.js';
+import { createSystem, DistanceGrabbable, Grabbed, GrabSystem, Object3D, Quaternion, Ray, RayInteractable, Vector3, type Entity } from '@iwsdk/core';
+import { isInDropZone, isPointingAt } from './drop-zone.js';
 import { GoHome } from './go-home.js';
 import { putAway } from './put-away.js';
 import { Destination, RoomItem } from './room-item.js';
@@ -19,8 +19,18 @@ export class PlacementSystem extends createSystem({
   private letGo: Entity[] = [];
   private spotsUsed = new Map<Entity, number>();
   private tidyVersions = new Map<Entity, Object3D | null>();
+  private holder = new Map<Entity, 'left' | 'right'>();
+  private ray = new Ray();
+  private turn = new Quaternion();
+  private forward = new Vector3();
 
   init(): void {
+    // Picked up: remember which hand holds it (its ray is checked on letting go)
+    this.queries.held.subscribe('qualify', (item) => {
+      const hand = this.world.getSystem(GrabSystem)?.getHolderHand(item);
+      if (hand === 'left' || hand === 'right') this.holder.set(item, hand);
+    });
+
     // Let go: decide next frame, once the grab system has finished with it
     this.queries.held.subscribe('disqualify', (item) => this.letGo.push(item));
   }
@@ -31,6 +41,7 @@ export class PlacementSystem extends createSystem({
     // Right place or not?
     for (const item of this.letGo) {
       if (!item.active || item.getValue(RoomItem, 'isPlaced')) continue;
+      this.readHandRay(this.holder.get(item));
       const place = this.findOwnPlace(item);
       if (place) {
         this.goHome.get(item)?.stop();
@@ -38,6 +49,8 @@ export class PlacementSystem extends createSystem({
         this.spotsUsed.set(place, spot + 1);
         putAway(item, place, spot, this.tidyVersions.get(item) ?? null);
       } else {
+        // Let go inside another place's zone: count it, so the companion can help
+        if (this.isInSomePlace(item)) item.setValue(RoomItem, 'mistakes', (item.getValue(RoomItem, 'mistakes') ?? 0) + 1);
         this.goHome.get(item)?.start();
       }
     }
@@ -51,6 +64,7 @@ export class PlacementSystem extends createSystem({
     for (const item of this.queries.items.entities) {
       this.goHome.get(item)?.snap();
       item.setValue(RoomItem, 'isPlaced', false);
+      item.setValue(RoomItem, 'mistakes', 0);
       if (item.object3D) item.object3D.visible = true;
       const tidy = this.tidyVersions.get(item);
       if (tidy) tidy.visible = false;
@@ -60,13 +74,36 @@ export class PlacementSystem extends createSystem({
     this.spotsUsed.clear();
   }
 
-  /** The place this item belongs in, if it was let go inside that place's zone. */
+  /** The place this item belongs in, if it was let go in (or pointed at) that place's zone. */
   private findOwnPlace(item: Entity): Entity | undefined {
     const wanted = item.getValue(RoomItem, 'place');
     for (const place of this.queries.places.entities) {
-      if (place.getValue(Destination, 'place') === wanted && isInDropZone(item.object3D!, place)) return place;
+      if (place.getValue(Destination, 'place') === wanted && this.isAimedAt(item, place)) return place;
     }
     return undefined;
+  }
+
+  private isInSomePlace(item: Entity): boolean {
+    for (const place of this.queries.places.entities) {
+      if (this.isAimedAt(item, place)) return true;
+    }
+    return false;
+  }
+
+  private isAimedAt(item: Entity, place: Entity): boolean {
+    /** check if it in the zone or point to it **/
+    return isInDropZone(item.object3D!, place) || (this.ray.direction.lengthSq() > 0 && isPointingAt(this.ray, place));
+  }
+
+  /** Where the holding hand points right now (its ray goes straight ahead, along -Z). */
+  private readHandRay(hand: 'left' | 'right' | undefined): void {
+    this.ray.direction.set(0, 0, 0); // no hand known: only the item's own position counts
+    if (!hand) return;
+    const space = this.player.raySpaces[hand];
+    space.updateWorldMatrix(true, false);
+    this.ray.origin.setFromMatrixPosition(space.matrixWorld);
+    space.getWorldQuaternion(this.turn);
+    this.ray.direction.copy(this.forward.set(0, 0, -1).applyQuaternion(this.turn));
   }
 
   /**
