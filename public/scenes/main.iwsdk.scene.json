@@ -327,13 +327,13 @@
       "name": "Kids Chair",
       "transform": {
         "position": [
-          1.8594,
+          1.47,
           0,
-          0.17
+          -0.21
         ],
         "rotationDeg": [
           0,
-          0,
+          -90,
           0
         ],
         "scale": 1
@@ -390,8 +390,8 @@
         },
         "com.iwsdk.components.ContactShadow": {
           "size": [
-            0.18,
-            0.14
+            0.24,
+            0.18
           ]
         }
       },
@@ -405,16 +405,16 @@
       "name": "Building Blocks",
       "transform": {
         "position": [
-          -0.25,
-          0.012,
-          -0.55
+          1.94,
+          0.58,
+          0.06
         ],
         "rotationDeg": [
           0,
-          15,
+          -15,
           0
         ],
-        "scale": 1
+        "scale": 1.4
       }
     },
     {
@@ -446,11 +446,11 @@
         "position": [
           1.98,
           0.58,
-          -0.15
+          -0.2
         ],
         "rotationDeg": [
           0,
-          25,
+          10,
           0
         ],
         "scale": 1
@@ -729,13 +729,13 @@
       "name": "Desk Lamp",
       "transform": {
         "position": [
-          1.8811,
+          2.1,
           0.58,
-          -0.1553
+          -0.52
         ],
         "rotationDeg": [
           0,
-          -30,
+          -120,
           0
         ],
         "scale": 1
@@ -879,6 +879,29 @@
           0
         ],
         "scale": 0.24
+      }
+    },
+    {
+      "content": {
+        "asset": "hint-arrow",
+        "castShadow": false,
+        "receiveShadow": false,
+        "type": "asset"
+      },
+      "id": "hint-arrow",
+      "name": "Hint Arrow",
+      "transform": {
+        "position": [
+          0,
+          -1,
+          0
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
       }
     },
     {
