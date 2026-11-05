@@ -870,15 +870,36 @@
       "transform": {
         "position": [
           0.25,
-          1.6,
-          -2.1
+          1.55,
+          -2.0
         ],
         "rotationDeg": [
           0,
           -7,
           0
         ],
-        "scale": 0.24
+        "scale": 0.18
+      }
+    },
+    {
+      "content": {
+        "asset": "item-label",
+        "type": "asset"
+      },
+      "id": "item-label",
+      "name": "Item Label",
+      "transform": {
+        "position": [
+          0,
+          -1,
+          0
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.1
       }
     },
     {

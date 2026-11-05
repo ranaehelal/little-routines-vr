@@ -1,7 +1,7 @@
 <!--
-  The companion's speech card: welcome, the three missions, and the end screen.
-  MissionSystem (src/mission/mission-system.ts) fills the text, changes the
-  colour of each mission and shows or hides parts by id.
+  The companion's speech card: welcome, the tidy-up list (a visual schedule of
+  the six items) and the end screen. MissionSystem (src/mission/mission-system.ts)
+  fills the text, ticks off items and shows or hides parts by id.
   The card has its own light background, so text is always dark.
 -->
 <style>
@@ -43,24 +43,38 @@
     font-size: 28px;
   }
 
-  .progress {
+  .schedule {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .schedule-row {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .chip {
     flex-direction: row;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    width: 152px;
+    height: 52px;
+    padding-left: 14px;
+    border-radius: 26px;
+    background-color: #f1f2f4;
   }
 
   .dot {
-    width: 34px;
-    height: 34px;
-    border-radius: 17px;
-    background-color: #e6e8ec;
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    background-color: #d5d8de;
   }
 
-  .progress-text {
-    color: #6a6f78;
-    font-size: 20px;
+  .chip-text {
+    color: #3a3d44;
+    font-size: 21px;
     font-weight: 700;
-    margin-left: 6px;
   }
 
   .buttons {
@@ -117,15 +131,43 @@
     <div id="title" class="title">Good morning!</div>
   </div>
   <div id="message" class="message">Are you ready to clean your room?</div>
-  <div id="progress" class="progress" style="display: none">
-    <div id="dot-1" class="dot"></div>
-    <div id="dot-2" class="dot"></div>
-    <div id="progress-text" class="progress-text">0 of 2 done</div>
+  <div id="schedule" class="schedule" style="display: none">
+    <div class="schedule-row">
+      <div id="chip-teddy" class="chip">
+        <div id="dot-teddy" class="dot"></div>
+        <div class="chip-text">Teddy</div>
+      </div>
+      <div id="chip-blocks" class="chip">
+        <div id="dot-blocks" class="dot"></div>
+        <div class="chip-text">Blocks</div>
+      </div>
+      <div id="chip-book" class="chip">
+        <div id="dot-book" class="dot"></div>
+        <div class="chip-text">Book</div>
+      </div>
+    </div>
+    <div class="schedule-row">
+      <div id="chip-notebook" class="chip">
+        <div id="dot-notebook" class="dot"></div>
+        <div class="chip-text">Notebook</div>
+      </div>
+      <div id="chip-tshirt" class="chip">
+        <div id="dot-tshirt" class="dot"></div>
+        <div class="chip-text">T-Shirt</div>
+      </div>
+      <div id="chip-trousers" class="chip">
+        <div id="dot-trousers" class="dot"></div>
+        <div class="chip-text">Trousers</div>
+      </div>
+    </div>
   </div>
   <div class="buttons">
     <div id="start-button" class="button go">
       <Play class="button-icon"></Play>
       <div class="button-label">Let's Start!</div>
+    </div>
+    <div id="help-button" class="button quiet" style="display: none">
+      <div class="button-label quiet-text">Help</div>
     </div>
     <div id="again-button" class="button again" style="display: none">
       <RotateCcw class="button-icon"></RotateCcw>

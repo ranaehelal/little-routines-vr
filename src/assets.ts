@@ -80,4 +80,5 @@ export default defineAssets({
     priority: 'lazy',
   },
   'mission-panel': uikitml('mission.uikitml', 'Mission Panel'),
+  'item-label': uikitml('item-label.uikitml', 'Item Label'),
 });
