@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "iwsdk dev restart --open --foreground",
+    "dev": "PLAYWRIGHT_BROWSERS_PATH=$HOME/.local/share/iwsdk-playwright iwsdk dev restart --open --foreground",
     "dev:runtime": "vite",
-    "dev:down": "iwsdk dev down",
-    "dev:status": "iwsdk dev status",
+    "dev:down": "PLAYWRIGHT_BROWSERS_PATH=$HOME/.local/share/iwsdk-playwright iwsdk dev down",
+    "dev:status": "PLAYWRIGHT_BROWSERS_PATH=$HOME/.local/share/iwsdk-playwright iwsdk dev status",
     "reference:status": "iwsdk reference status",
     "reference:warmup": "iwsdk reference warmup",
     "typecheck": "tsc --noEmit",

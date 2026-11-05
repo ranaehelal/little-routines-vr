@@ -13,6 +13,7 @@ import { createRoomShell } from './scene-assets/room/room-shell.scene-asset.js';
 import { createRug } from './scene-assets/room/rug.scene-asset.js';
 import { createToyBox } from './scene-assets/room/toy-box.scene-asset.js';
 import { createWardrobe } from './scene-assets/room/wardrobe.scene-asset.js';
+import { createHintArrow } from './scene-assets/hint-arrow.scene-asset.js';
 
 const publicAssetUrl = (filePath: string): string =>
   `${import.meta.env.BASE_URL}${filePath.replace(/^\/+/u, '')}`;
@@ -48,6 +49,7 @@ export default defineAssets({
   'toy-box': createToyBox(),
   bookshelf: createBookshelf(),
   wardrobe: createWardrobe(),
+  'hint-arrow': createHintArrow(),
   // Items the child tidies up (placeholder models, see public/models/CREDITS.md)
   'teddy-bear': model('teddy-bear.glb', 'Teddy Bear'),
   'building-blocks': model('building-blocks.glb', 'Building Blocks'),

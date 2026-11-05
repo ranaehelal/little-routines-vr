@@ -261,9 +261,9 @@ Each phase must work and be tested in the emulator before the next one starts.
 - [x] 14. Completion screen with Play Again and Exit
 
 ### Phase 5 — Adaptive Support
-- [ ] 15. Feedback UI
-- [ ] 16. The three hint levels
-- [ ] 17. Help button
+- [x] 15. Feedback UI (praise on the card plus a soft chime; a calm "Almost!" when it goes back)
+- [x] 16. The three hint levels (card hint after one wrong place, an arrow after two; back to level 1 after every success)
+- [x] 17. Help button (shows the arrow over the current mission's place)
 - [ ] 18. Sound and lighting settings (plus reduced motion)
 - [ ] 19. The companion character
 
