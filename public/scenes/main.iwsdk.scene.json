@@ -346,6 +346,7 @@
         },
         "RayInteractable": {},
         "RoomItem": {
+          "kind": "Toy",
           "place": "ToyBox",
           "tidyVersion": ""
         },
@@ -385,6 +386,7 @@
         },
         "RayInteractable": {},
         "RoomItem": {
+          "kind": "Toy",
           "place": "ToyBox",
           "tidyVersion": ""
         },
@@ -424,6 +426,7 @@
         },
         "RayInteractable": {},
         "RoomItem": {
+          "kind": "Book",
           "place": "Bookshelf",
           "tidyVersion": ""
         },
@@ -463,6 +466,7 @@
         },
         "RayInteractable": {},
         "RoomItem": {
+          "kind": "Book",
           "place": "Bookshelf",
           "tidyVersion": ""
         },
@@ -502,6 +506,7 @@
         },
         "RayInteractable": {},
         "RoomItem": {
+          "kind": "Clothes",
           "place": "Wardrobe",
           "tidyVersion": "Folded T-Shirt (tidy)"
         },
@@ -794,6 +799,7 @@
         },
         "RayInteractable": {},
         "RoomItem": {
+          "kind": "Clothes",
           "place": "Wardrobe",
           "tidyVersion": "Folded Trousers (tidy)"
         },
@@ -821,6 +827,246 @@
         "rotationDeg": [
           0,
           35,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "ItemSpot": {
+          "books": true,
+          "clothes": true,
+          "toys": true
+        }
+      },
+      "id": "spot-bed-head",
+      "name": "Spot: bed, by the pillow",
+      "transform": {
+        "position": [
+          -1.6,
+          0.502,
+          -2.05
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "ItemSpot": {
+          "books": true,
+          "clothes": true,
+          "toys": true
+        }
+      },
+      "id": "spot-bed-foot",
+      "name": "Spot: bed, at the foot",
+      "transform": {
+        "position": [
+          -1.8,
+          0.502,
+          -1.45
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "ItemSpot": {
+          "books": true,
+          "clothes": false,
+          "toys": true
+        }
+      },
+      "id": "spot-desk-middle",
+      "name": "Spot: desk, middle",
+      "transform": {
+        "position": [
+          1.98,
+          0.58,
+          -0.2
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "ItemSpot": {
+          "books": true,
+          "clothes": false,
+          "toys": true
+        }
+      },
+      "id": "spot-desk-front",
+      "name": "Spot: desk, front",
+      "transform": {
+        "position": [
+          1.92,
+          0.58,
+          0.04
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "ItemSpot": {
+          "books": true,
+          "clothes": true,
+          "toys": true
+        }
+      },
+      "id": "spot-rug-left",
+      "name": "Spot: rug, left",
+      "transform": {
+        "position": [
+          -0.35,
+          0.012,
+          -0.75
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "ItemSpot": {
+          "books": true,
+          "clothes": true,
+          "toys": true
+        }
+      },
+      "id": "spot-rug-back",
+      "name": "Spot: rug, back",
+      "transform": {
+        "position": [
+          -0.25,
+          0.012,
+          -1.75
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "ItemSpot": {
+          "books": true,
+          "clothes": true,
+          "toys": true
+        }
+      },
+      "id": "spot-rug-right",
+      "name": "Spot: rug, right",
+      "transform": {
+        "position": [
+          0.6,
+          0.012,
+          -1.65
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "ItemSpot": {
+          "books": true,
+          "clothes": true,
+          "toys": true
+        }
+      },
+      "id": "spot-floor-wardrobe",
+      "name": "Spot: floor by the wardrobe",
+      "transform": {
+        "position": [
+          1.15,
+          0,
+          -1.85
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "ItemSpot": {
+          "books": true,
+          "clothes": true,
+          "toys": true
+        }
+      },
+      "id": "spot-floor-bookshelf",
+      "name": "Spot: floor by the bookshelf",
+      "transform": {
+        "position": [
+          -0.95,
+          0,
+          -2.2
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "ItemSpot": {
+          "books": true,
+          "clothes": true,
+          "toys": true
+        }
+      },
+      "id": "spot-floor-toy-box",
+      "name": "Spot: floor by the toy box",
+      "transform": {
+        "position": [
+          -1.2,
+          0,
+          -1.0
+        ],
+        "rotationDeg": [
+          0,
+          0,
           0
         ],
         "scale": 1

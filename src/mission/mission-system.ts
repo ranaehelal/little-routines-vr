@@ -26,7 +26,7 @@ export class MissionSystem extends createSystem({
 
     this.onClick('start-button', () => this.startPlaying());
     this.onClick('again-button', () => {
-      this.world.getSystem(PlacementSystem)?.reset();
+      this.newMess();
       this.startPlaying();
     });
     this.onClick('end-button', () => {
@@ -53,6 +53,7 @@ export class MissionSystem extends createSystem({
 
   private showWelcome(): void {
     this.state = 'welcome';
+    this.newMess();
     this.world.getSystem(GuideSystem)?.stop();
     this.show('card', true);
     this.showScreen(WELCOME);
@@ -77,6 +78,13 @@ export class MissionSystem extends createSystem({
 
   private voice(): VoiceSystem | undefined {
     return this.world.getSystem(VoiceSystem);
+  }
+
+  /** Every item back out and messy, at new random spots. */
+  private newMess(): void {
+    const placement = this.world.getSystem(PlacementSystem);
+    placement?.reset();
+    placement?.scatter();
   }
 
   private allPutAway(): boolean {

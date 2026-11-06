@@ -4,19 +4,22 @@
  * - anywhere else: glide it calmly back (see go-home.ts).
  */
 
-import { createSystem, DistanceGrabbable, Grabbed, GrabSystem, Object3D, Quaternion, Ray, RayInteractable, Vector3, type Entity } from '@iwsdk/core';
+import { createSystem, DistanceGrabbable, Grabbed, GrabSystem, MathUtils, Object3D, Quaternion, Ray, RayInteractable, Vector3, type Entity } from '@iwsdk/core';
 import { isInDropZone, isPointingAt } from './drop-zone.js';
 import { GoHome } from './go-home.js';
 import { placeFor } from './places.js';
 import { putAway } from './put-away.js';
-import { Destination, RoomItem } from './room-item.js';
+import { Destination, ItemSpot, RoomItem } from './room-item.js';
+import { scatterItems } from './scatter.js';
 
 const MAX_TIDY_TRIES = 300; // frames, about 4 seconds
+const SCATTER_TURN = 30; // degrees an item may turn left or right when scattered
 
 export class PlacementSystem extends createSystem({
   items: { required: [RoomItem] },
   held: { required: [RoomItem, Grabbed] },
   places: { required: [Destination] },
+  spots: { required: [ItemSpot] },
 }) {
   private goHome = new Map<Entity, GoHome>();
   private letGo: Entity[] = [];
@@ -78,6 +81,24 @@ export class PlacementSystem extends createSystem({
       if (!item.hasComponent(DistanceGrabbable)) item.addComponent(DistanceGrabbable, { movementMode: 'MoveTowardsTarget' });
     }
     this.spotsUsed.clear();
+  }
+
+  /** A new game: every item to a random spot, which becomes its home. */
+  scatter(): void {
+    scatterItems(this.queries.items.entities, this.queries.spots.entities, this.queries.places.entities, (item, spot) =>
+      this.moveToSpot(item, spot),
+    );
+  }
+
+  private moveToSpot(item: Entity, spot: Entity): void {
+    const object = item.object3D;
+    if (!object || !spot.object3D) return;
+    spot.object3D.getWorldPosition(object.position);
+    object.parent?.worldToLocal(object.position);
+    object.rotation.set(0, spot.object3D.rotation.y + MathUtils.degToRad(MathUtils.randFloatSpread(2 * SCATTER_TURN)), 0);
+    const home = this.goHome.get(item);
+    if (home) home.rememberHere();
+    else this.goHome.set(item, new GoHome(object));
   }
 
   /** The place this item belongs in, if it was let go in (or pointed at) that place's zone. */

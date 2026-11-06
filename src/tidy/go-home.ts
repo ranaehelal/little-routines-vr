@@ -26,6 +26,13 @@ export class GoHome {
     this.progress = -1;
   }
 
+  /** Make where the item is now its new home (after it is scattered). */
+  rememberHere(): void {
+    this.progress = -1;
+    this.home.copy(this.object.position);
+    this.homeTurn.copy(this.object.quaternion);
+  }
+
   /** Jump straight home (for Play Again). */
   snap(): void {
     this.progress = -1;
