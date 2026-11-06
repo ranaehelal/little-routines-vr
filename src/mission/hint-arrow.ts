@@ -1,10 +1,9 @@
-/** Shows the guiding arrow above a storage place or an item, bobbing gently up and down. */
+/** Shows the guiding arrow above a storage place, bobbing gently up and down. */
 
 import { Object3D, Vector3, type Entity } from '@iwsdk/core';
 import { Destination } from '../tidy/room-item.js';
 
 const HEIGHT_ABOVE = 0.25; // metres above the top of the place
-const ITEM_GAP = 0.3; // metres above an item's base
 const BOB = 0.05; // how far it moves up and down
 const SPEED = 3;
 
@@ -22,16 +21,6 @@ export class HintArrow {
     const height = place.getVectorView(Destination, 'size')[1];
     place.object3D.getWorldPosition(this.base);
     this.base.y += height + HEIGHT_ABOVE;
-    this.arrow.parent?.worldToLocal(this.base);
-    this.arrow.position.copy(this.base);
-    this.arrow.visible = true;
-  }
-
-  /** Point at an item itself (for Help: "this one!"). */
-  showAboveItem(item: Object3D): void {
-    if (!this.arrow) return;
-    item.getWorldPosition(this.base);
-    this.base.y += ITEM_GAP;
     this.arrow.parent?.worldToLocal(this.base);
     this.arrow.position.copy(this.base);
     this.arrow.visible = true;
