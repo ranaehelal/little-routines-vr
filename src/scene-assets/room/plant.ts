@@ -31,11 +31,11 @@ export function createPottedPlant(potHeight = 0.1): Group {
   // longer light ones bending out around the edge
   const leaves = named('Leaves');
   leaves.position.y = potHeight - 0.005;
-  for (let i = 0; i < 4; i += 1) {
-    leaves.add(leaf(i * (Math.PI / 2) + 0.4, 0.25, 0.07 + (i % 2) * 0.012, true));
+  for (let index = 0; index < 4; index += 1) {
+    leaves.add(leaf(index * (Math.PI / 2) + 0.4, 0.25, 0.07 + (index % 2) * 0.012, true));
   }
-  for (let i = 0; i < 7; i += 1) {
-    leaves.add(leaf(i * ((Math.PI * 2) / 7), 0.75 + (i % 3) * 0.12, 0.085 + (i % 2) * 0.015, false));
+  for (let index = 0; index < 7; index += 1) {
+    leaves.add(leaf(index * ((Math.PI * 2) / 7), 0.75 + (index % 3) * 0.12, 0.085 + (index % 2) * 0.015, false));
   }
 
   return named('Plant', pot, leaves);

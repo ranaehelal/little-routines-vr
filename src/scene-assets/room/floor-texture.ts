@@ -26,10 +26,10 @@ function pixelTexture(size: number, pixels: Uint8Array): DataTexture {
 
 /** The same "random" number (between -1 and 1) every time for the same grid point. */
 function randomAt(ix: number, iy: number, seed: number): number {
-  let h = (Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(seed, 1442695041)) | 0;
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  h ^= h >>> 16;
-  return ((h >>> 0) / 4294967295) * 2 - 1;
+  let hash = (Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(seed, 1442695041)) | 0;
+  hash = Math.imul(hash ^ (hash >>> 13), 1274126177);
+  hash ^= hash >>> 16;
+  return ((hash >>> 0) / 4294967295) * 2 - 1;
 }
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

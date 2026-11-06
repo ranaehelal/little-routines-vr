@@ -16,22 +16,22 @@ import { board, named } from '../shared/parts.js';
 
 /** A sky-blue pane in a white frame with a cross bar, set into the back wall. */
 function createWindow(wallZ: number, wallHeight: number): Group {
-  const w = 1.1;
-  const h = 0.9;
+  const paneWidth = 1.1;
+  const paneHeight = 0.9;
   const cx = 0.75;
-  const cy = Math.min(1.5, wallHeight - h / 2 - 0.35);
+  const cy = Math.min(1.5, wallHeight - paneHeight / 2 - 0.35);
   const face = wallZ + 0.012;
   const bar = 0.06;
   const depth = 0.03;
   return named(
     'Window',
-    board('Pane', [w - bar, h - bar, 0.01], skyPane, cx, cy, face, 0.004),
-    board('FrameTop', [w + bar, bar, depth], trimPaint, cx, cy + h / 2, face + 0.01, 0.01),
-    board('FrameBottom', [w + bar * 2, bar, depth * 2], trimPaint, cx, cy - h / 2, face + 0.02, 0.01),
-    board('FrameLeft', [bar, h, depth], trimPaint, cx - w / 2, cy, face + 0.01, 0.01),
-    board('FrameRight', [bar, h, depth], trimPaint, cx + w / 2, cy, face + 0.01, 0.01),
-    board('CrossBarVertical', [bar * 0.6, h, depth * 0.8], trimPaint, cx, cy, face + 0.01, 0.008),
-    board('CrossBarHorizontal', [w, bar * 0.6, depth * 0.8], trimPaint, cx, cy, face + 0.01, 0.008),
+    board('Pane', [paneWidth - bar, paneHeight - bar, 0.01], skyPane, cx, cy, face, 0.004),
+    board('FrameTop', [paneWidth + bar, bar, depth], trimPaint, cx, cy + paneHeight / 2, face + 0.01, 0.01),
+    board('FrameBottom', [paneWidth + bar * 2, bar, depth * 2], trimPaint, cx, cy - paneHeight / 2, face + 0.02, 0.01),
+    board('FrameLeft', [bar, paneHeight, depth], trimPaint, cx - paneWidth / 2, cy, face + 0.01, 0.01),
+    board('FrameRight', [bar, paneHeight, depth], trimPaint, cx + paneWidth / 2, cy, face + 0.01, 0.01),
+    board('CrossBarVertical', [bar * 0.6, paneHeight, depth * 0.8], trimPaint, cx, cy, face + 0.01, 0.008),
+    board('CrossBarHorizontal', [paneWidth, bar * 0.6, depth * 0.8], trimPaint, cx, cy, face + 0.01, 0.008),
   );
 }
 

@@ -37,10 +37,10 @@ export function board(
   z: number,
   radius = 0.012,
 ): Mesh {
-  const r = Math.min(radius, Math.min(...size) / 2 - 0.001);
+  const cornerRadius = Math.min(radius, Math.min(...size) / 2 - 0.001);
   return part(
     name,
-    { type: 'roundedBox', size, radius: r, segments: 3 },
+    { type: 'roundedBox', size, radius: cornerRadius, segments: 3 },
     material,
     x,
     y,
