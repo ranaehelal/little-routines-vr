@@ -1,0 +1,32 @@
+<!--
+  A small label that floats above the item in the child's hand and says where
+  it goes. MissionSystem moves it and fills the two lines (src/mission/item-label.ts).
+-->
+<style>
+  .label {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding-top: 12px;
+    padding-bottom: 14px;
+    padding-left: 24px;
+    padding-right: 24px;
+    background-color: #2f5d62;
+    border-radius: 20px;
+  }
+
+  .small {
+    color: #d7e6e4;
+    font-size: 18px;
+  }
+
+  .big {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+  }
+</style>
+<div id="label" class="label">
+  <div id="line1" class="small">Put it</div>
+  <div id="line2" class="big">in the toy box</div>
+</div>
