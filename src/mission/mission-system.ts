@@ -5,7 +5,9 @@
  * - a small label above the item in hand says where it goes;
  * - help before mistakes: if it is not put away after a short wait, an arrow
  *   points at the right place. The wait grows a little after each success
- *   without the arrow (fading), and goes back to short after a mistake.
+ *   without the arrow (fading), and goes back to short after a mistake;
+ * - not sure where to start: after a while without picking anything up, the
+ *   arrow points at the nearest item that is still out.
  * No timers on the child, no points lost, no harsh sounds.
  */
 
@@ -23,6 +25,7 @@ const WAIT_STEP = 1; // added after each success without the arrow
 const LONGEST_WAIT = 8;
 const PRAISE_SECONDS = 2;
 const ALMOST_SECONDS = 3;
+const IDLE_WAIT = 4; // seconds without holding anything before pointing at an item
 
 type State = 'welcome' | 'playing' | 'done';
 
@@ -44,6 +47,10 @@ export class MissionSystem extends createSystem({
   private seenMistakes = new Map<Entity, number>();
   private praiseIndex = 0;
   private spot = new Vector3();
+  private idleTime = 0; // seconds without holding anything
+  private idleHintShown = false;
+  private head = new Vector3();
+  private itemSpot = new Vector3();
 
   init(): void {
     this.arrow = new HintArrow(this.world.getSceneObject<Object3D>('hint-arrow'));
@@ -68,6 +75,7 @@ export class MissionSystem extends createSystem({
       if (this.state !== 'playing') return;
       this.current = item;
       this.holdTime = 0;
+      this.idleHintShown = false;
       this.arrowShown = false;
       this.arrow.hide();
       if (item.object3D) this.label.follow(item.object3D, 'Put it', this.whereOf(item));
@@ -77,6 +85,7 @@ export class MissionSystem extends createSystem({
     this.queries.held.subscribe('disqualify', (item) => {
       if (item !== this.current) return;
       this.holdTime = -1;
+      this.idleTime = 0;
       this.label.hide();
       this.arrow.hide();
     });
@@ -101,6 +110,10 @@ export class MissionSystem extends createSystem({
     if (this.holdTime >= 0 && this.current) {
       this.holdTime += delta;
       if (this.holdTime >= this.wait && !this.arrowShown) this.pointToPlace(this.current);
+    } else {
+      // Not holding anything for a while: point at an item to start with
+      this.idleTime += delta;
+      if (this.idleTime >= IDLE_WAIT && !this.idleHintShown) this.pointToNearestItem();
     }
 
     for (const item of this.queries.items.entities) {
@@ -126,6 +139,25 @@ export class MissionSystem extends createSystem({
         if (item.object3D) this.label.follow(item.object3D, 'Almost! Put it', this.whereOf(item), ALMOST_SECONDS);
       }
     }
+  }
+
+  /** Idle help: arrow and label over the nearest item still out. */
+  private pointToNearestItem(): void {
+    this.player.head.getWorldPosition(this.head);
+    let nearest: Entity | undefined;
+    let best = Infinity;
+    for (const item of this.queries.items.entities) {
+      if (item.getValue(RoomItem, 'isPlaced') || !item.object3D) continue;
+      const distance = item.object3D.getWorldPosition(this.itemSpot).distanceToSquared(this.head);
+      if (distance < best) {
+        best = distance;
+        nearest = item;
+      }
+    }
+    if (!nearest?.object3D) return;
+    this.idleHintShown = true;
+    this.arrow.showAboveItem(nearest.object3D);
+    this.label.follow(nearest.object3D, 'Try this one!', this.nameOf(nearest));
   }
 
   /** The top of the place an item belongs in (into this.spot). */
@@ -156,6 +188,8 @@ export class MissionSystem extends createSystem({
     this.state = 'playing';
     this.current = undefined;
     this.holdTime = -1;
+    this.idleTime = 0;
+    this.idleHintShown = false;
     this.wait = FIRST_WAIT;
     this.arrow.hide();
     this.label.hide();
