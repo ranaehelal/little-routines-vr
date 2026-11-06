@@ -7,8 +7,11 @@
 import { createSystem, DistanceGrabbable, Grabbed, GrabSystem, Object3D, Quaternion, Ray, RayInteractable, Vector3, type Entity } from '@iwsdk/core';
 import { isInDropZone, isPointingAt } from './drop-zone.js';
 import { GoHome } from './go-home.js';
+import { placeFor } from './places.js';
 import { putAway } from './put-away.js';
 import { Destination, RoomItem } from './room-item.js';
+
+const MAX_TIDY_TRIES = 300; // frames, about 4 seconds
 
 export class PlacementSystem extends createSystem({
   items: { required: [RoomItem] },
@@ -19,6 +22,7 @@ export class PlacementSystem extends createSystem({
   private letGo: Entity[] = [];
   private spotsUsed = new Map<Entity, number>();
   private tidyVersions = new Map<Entity, Object3D | null>();
+  private tidyTries = new Map<Entity, number>();
   private holder = new Map<Entity, 'left' | 'right'>();
   private ray = new Ray();
   private turn = new Quaternion();
@@ -29,6 +33,7 @@ export class PlacementSystem extends createSystem({
     this.queries.held.subscribe('qualify', (item) => {
       const hand = this.world.getSystem(GrabSystem)?.getHolderHand(item);
       if (hand === 'left' || hand === 'right') this.holder.set(item, hand);
+      else this.holder.delete(item);
     });
 
     // Let go: decide next frame, once the grab system has finished with it
@@ -42,6 +47,7 @@ export class PlacementSystem extends createSystem({
     for (const item of this.letGo) {
       if (!item.active || item.getValue(RoomItem, 'isPlaced')) continue;
       this.readHandRay(this.holder.get(item));
+      this.holder.delete(item);
       const place = this.findOwnPlace(item);
       if (place) {
         this.goHome.get(item)?.stop();
@@ -76,11 +82,8 @@ export class PlacementSystem extends createSystem({
 
   /** The place this item belongs in, if it was let go in (or pointed at) that place's zone. */
   private findOwnPlace(item: Entity): Entity | undefined {
-    const wanted = item.getValue(RoomItem, 'place');
-    for (const place of this.queries.places.entities) {
-      if (place.getValue(Destination, 'place') === wanted && this.isAimedAt(item, place)) return place;
-    }
-    return undefined;
+    const place = placeFor(item, this.queries.places.entities);
+    return place && this.isAimedAt(item, place) ? place : undefined;
   }
 
   private isInSomePlace(item: Entity): boolean {
@@ -90,8 +93,8 @@ export class PlacementSystem extends createSystem({
     return false;
   }
 
+  /** Is the item in the place's zone, or is the hand pointing at it? */
   private isAimedAt(item: Entity, place: Entity): boolean {
-    /** check if it in the zone or point to it **/
     return isInDropZone(item.object3D!, place) || (this.ray.direction.lengthSq() > 0 && isPointingAt(this.ray, place));
   }
 
@@ -115,7 +118,13 @@ export class PlacementSystem extends createSystem({
       if (this.tidyVersions.has(item) || !item.object3D) continue;
       const name = item.getValue(RoomItem, 'tidyVersion');
       const tidy = name ? this.world.scene.getObjectByName(name) : null;
-      if (name && !tidy) continue; // not loaded yet, try next frame
+      if (name && !tidy) {
+        // Not loaded yet: try again next frame, but give up after a while
+        const tries = (this.tidyTries.get(item) ?? 0) + 1;
+        this.tidyTries.set(item, tries);
+        if (tries < MAX_TIDY_TRIES) continue;
+        console.warn(`[tidy] No scene node named "${name}" (tidy version of ${item.object3D.name})`);
+      }
       if (tidy) tidy.visible = item.getValue(RoomItem, 'isPlaced') === true;
       this.tidyVersions.set(item, tidy ?? null);
       this.goHome.set(item, new GoHome(item.object3D));
