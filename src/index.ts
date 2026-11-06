@@ -7,6 +7,7 @@
 
 import { World } from '@iwsdk/core';
 import projectOptions from 'virtual:iwsdk-project';
+import { GuideSystem } from './guide/guide-system.js';
 import { MissionSystem } from './mission/mission-system.js';
 import { PlacementSystem } from './tidy/placement-system.js';
 import { RobotSystem } from './robot.js';
@@ -17,5 +18,6 @@ World.create(
 ).then((world) => {
   world.registerSystem(RobotSystem);
   world.registerSystem(PlacementSystem);
+  world.registerSystem(GuideSystem);
   world.registerSystem(MissionSystem);
 });

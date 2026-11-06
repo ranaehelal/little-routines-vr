@@ -1,6 +1,6 @@
 <!--
   A small label that floats above the item in the child's hand and says where
-  it goes. MissionSystem moves it and fills the two lines (src/mission/item-label.ts).
+  it goes. The guide moves it and fills the two lines (src/guide/item-label.ts).
 -->
 <style>
   .label {
