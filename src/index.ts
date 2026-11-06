@@ -11,12 +11,14 @@ import { GuideSystem } from './guide/guide-system.js';
 import { MissionSystem } from './mission/mission-system.js';
 import { PlacementSystem } from './tidy/placement-system.js';
 import { RobotSystem } from './robot.js';
+import { VoiceSystem } from './voice/voice-system.js';
 
 World.create(
   document.getElementById('scene-container') as HTMLDivElement,
   projectOptions,
 ).then((world) => {
   world.registerSystem(RobotSystem);
+  world.registerSystem(VoiceSystem);
   world.registerSystem(PlacementSystem);
   world.registerSystem(GuideSystem);
   world.registerSystem(MissionSystem);

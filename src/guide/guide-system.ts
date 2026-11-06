@@ -18,7 +18,8 @@ import { placeFor } from '../tidy/places.js';
 import { Destination, RoomItem } from '../tidy/room-item.js';
 import { HintArrow } from './hint-arrow.js';
 import { ItemLabel } from './item-label.js';
-import { PLACE_NAMES, PRAISE } from './words.js';
+import { VoiceSystem } from '../voice/voice-system.js';
+import { itemLine, PLACE_LINES, PLACE_NAMES, PRAISE, PRAISE_LINES } from './words.js';
 
 const FIRST_WAIT = 4; // seconds holding an item before the arrow helps
 const WAIT_STEP = 1; // added after each success without the arrow
@@ -62,6 +63,7 @@ export class GuideSystem extends createSystem({
       this.idleHintShown = false;
       this.arrow.hide();
       if (item.object3D) this.label.follow(item.object3D, 'Put it', this.whereOf(item));
+      this.voice()?.say(itemLine(this.nameOf(item)), this.placeLine(item));
     });
 
     // Let go: hide the help; if it was a mistake, update() shows it again
@@ -102,7 +104,10 @@ export class GuideSystem extends createSystem({
     if (this.holdTime >= 0 && this.current) {
       // Still holding it after the wait: the arrow shows the way, before any mistake
       this.holdTime += delta;
-      if (this.holdTime >= this.wait && !this.arrowShown) this.pointToPlace(this.current);
+      if (this.holdTime >= this.wait && !this.arrowShown) {
+        this.pointToPlace(this.current);
+        this.voice()?.sayNext('follow-arrow');
+      }
     } else {
       // Not holding anything for a while: point at an item to start with
       this.idleTime += delta;
@@ -124,7 +129,9 @@ export class GuideSystem extends createSystem({
     this.arrow.hide();
     this.arrowShown = false;
     this.chime();
-    const praise = PRAISE[this.praiseIndex++ % PRAISE.length];
+    const index = this.praiseIndex++ % PRAISE.length;
+    const praise = PRAISE[index];
+    this.voice()?.say(PRAISE_LINES[index]);
     if (this.placeTop(item)) this.label.showAt(this.spot, praise, `${this.nameOf(item)} put away`, PRAISE_SECONDS);
   }
 
@@ -134,6 +141,7 @@ export class GuideSystem extends createSystem({
     this.wait = FIRST_WAIT;
     this.pointToPlace(item);
     if (item.object3D) this.label.follow(item.object3D, 'Almost! Put it', this.whereOf(item), ALMOST_SECONDS);
+    this.voice()?.say('almost', this.placeLine(item));
   }
 
   /** Idle help: arrow and label over the nearest item still out. */
@@ -153,6 +161,7 @@ export class GuideSystem extends createSystem({
     this.idleHintShown = true;
     this.arrow.showAboveItem(nearest.object3D);
     this.label.follow(nearest.object3D, 'Try this one!', this.nameOf(nearest));
+    this.voice()?.say('try-this', itemLine(this.nameOf(nearest)));
   }
 
   private pointToPlace(item: Entity): void {
@@ -176,6 +185,14 @@ export class GuideSystem extends createSystem({
 
   private nameOf(item: Entity): string {
     return item.object3D?.name ?? 'item';
+  }
+
+  private placeLine(item: Entity): string {
+    return PLACE_LINES[item.getValue(RoomItem, 'place') as string];
+  }
+
+  private voice(): VoiceSystem | undefined {
+    return this.world.getSystem(VoiceSystem);
   }
 
   private whereOf(item: Entity): string {

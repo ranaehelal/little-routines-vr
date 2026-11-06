@@ -9,6 +9,7 @@ import { createSystem, UIKitMLAsset, VisibilityState } from '@iwsdk/core';
 import { GuideSystem } from '../guide/guide-system.js';
 import { PlacementSystem } from '../tidy/placement-system.js';
 import { RoomItem } from '../tidy/room-item.js';
+import { VoiceSystem } from '../voice/voice-system.js';
 import { DONE, WELCOME, type Screen } from './screens.js';
 
 type State = 'welcome' | 'playing' | 'done';
@@ -38,6 +39,8 @@ export class MissionSystem extends createSystem({
     this.cleanupFuncs.push(
       this.world.visibilityState.subscribe((state) => {
         this.show('xr-button', state === VisibilityState.NonImmersive && this.world.xrEnabled);
+        // Entering VR on the welcome card: say good morning
+        if (state === VisibilityState.Visible && this.state === 'welcome') this.voice()?.say('welcome');
       }),
     );
 
@@ -58,6 +61,7 @@ export class MissionSystem extends createSystem({
 
   private startPlaying(): void {
     this.state = 'playing';
+    this.voice()?.quiet();
     this.world.getSystem(GuideSystem)?.start();
     this.show('card', false); // out of the way while playing
   }
@@ -68,6 +72,11 @@ export class MissionSystem extends createSystem({
     this.show('card', true);
     this.showScreen(DONE);
     this.showButtons('end');
+    this.voice()?.sayNext('done'); // after the last praise
+  }
+
+  private voice(): VoiceSystem | undefined {
+    return this.world.getSystem(VoiceSystem);
   }
 
   private allPutAway(): boolean {
