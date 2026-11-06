@@ -2,7 +2,7 @@
 
 import { Box3, Object3D, Vector3, type Entity } from '@iwsdk/core';
 import { Destination } from '../tidy/room-item.js';
-import { topOf } from './item-label.js';
+import { topOf } from './measure.js';
 
 const HEIGHT_ABOVE = 0.25; // metres above the top of the place
 const ITEM_GAP = 0.3; // metres above an item's top (its label sits in between)

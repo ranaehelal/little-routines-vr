@@ -19,7 +19,7 @@ import { Destination, RoomItem } from '../tidy/room-item.js';
 import { HintArrow } from './hint-arrow.js';
 import { ItemLabel } from './item-label.js';
 import { VoiceSystem } from '../voice/voice-system.js';
-import { itemLine, PLACE_LINES, PLACE_NAMES, PRAISE, PRAISE_LINES } from './words.js';
+import { itemLine, PRAISE, WHERE } from './words.js';
 
 const FIRST_WAIT = 4; // seconds holding an item before the arrow helps
 const WAIT_STEP = 1; // added after each success without the arrow
@@ -132,10 +132,9 @@ export class GuideSystem extends createSystem({
     this.arrow.hide();
     this.arrowShown = false;
     this.chime();
-    const index = this.praiseIndex++ % PRAISE.length;
-    const praise = PRAISE[index];
-    this.voice()?.say(PRAISE_LINES[index]);
-    if (this.placeTop(item)) this.label.showAt(this.spot, praise, `${this.nameOf(item)} put away`, PRAISE_SECONDS);
+    const praise = PRAISE[this.praiseIndex++ % PRAISE.length];
+    this.voice()?.say(praise.line);
+    if (this.placeTop(item)) this.label.showAt(this.spot, praise.text, `${this.nameOf(item)} put away`, PRAISE_SECONDS);
   }
 
   /** Wrong place: it glides back; show the way straight away. */
@@ -210,7 +209,7 @@ export class GuideSystem extends createSystem({
   }
 
   private placeLine(item: Entity): string {
-    return PLACE_LINES[item.getValue(RoomItem, 'place') as string];
+    return WHERE[item.getValue(RoomItem, 'place') as string].line;
   }
 
   private voice(): VoiceSystem | undefined {
@@ -218,6 +217,6 @@ export class GuideSystem extends createSystem({
   }
 
   private whereOf(item: Entity): string {
-    return PLACE_NAMES[item.getValue(RoomItem, 'place') as string];
+    return WHERE[item.getValue(RoomItem, 'place') as string].text;
   }
 }

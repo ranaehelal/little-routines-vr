@@ -4,6 +4,7 @@
  */
 
 import { Box3, Object3D, UIKitMLAsset, Vector3 } from '@iwsdk/core';
+import { topOf } from './measure.js';
 
 const ABOVE_SPOT = 0.22; // metres above a fixed spot
 const ABOVE_TOP = 0.15; // metres from an item's top to the label's middle
@@ -67,9 +68,3 @@ export class ItemLabel {
   }
 }
 
-/** How high an item's top is above its base (its origin), in metres. */
-export function topOf(object: Object3D, box: Box3, base: Vector3): number {
-  box.setFromObject(object);
-  object.getWorldPosition(base);
-  return box.max.y - base.y;
-}
