@@ -3,15 +3,18 @@
  * child. It can stay up, or disappear by itself after a few seconds.
  */
 
-import { Object3D, UIKitMLAsset, Vector3 } from '@iwsdk/core';
+import { Box3, Object3D, UIKitMLAsset, Vector3 } from '@iwsdk/core';
 
-const ABOVE = 0.22; // metres above the item
+const ABOVE_SPOT = 0.22; // metres above a fixed spot
+const ABOVE_TOP = 0.15; // metres from an item's top to the label's middle
 
 export class ItemLabel {
   private target?: Object3D; // follow this object, or
   private spot = new Vector3(); // stay at this spot
   private head = new Vector3();
   private timeLeft = -1; // seconds until it hides, -1 = stays up
+  private lift = ABOVE_SPOT; // how far above the item's base or the spot
+  private box = new Box3();
 
   constructor(
     private label: UIKitMLAsset | undefined,
@@ -23,6 +26,7 @@ export class ItemLabel {
   /** Float above an object while it moves. */
   follow(object: Object3D, line1: string, line2: string, seconds = -1): void {
     this.target = object;
+    this.lift = topOf(object, this.box, this.spot) + ABOVE_TOP; // clear of tall items
     this.open(line1, line2, seconds);
   }
 
@@ -30,6 +34,7 @@ export class ItemLabel {
   showAt(spot: Vector3, line1: string, line2: string, seconds = -1): void {
     this.target = undefined;
     this.spot.copy(spot);
+    this.lift = ABOVE_SPOT;
     this.open(line1, line2, seconds);
   }
 
@@ -47,7 +52,7 @@ export class ItemLabel {
     }
     if (this.target) this.target.getWorldPosition(this.spot);
     this.label.position.copy(this.spot);
-    this.label.position.y += ABOVE;
+    this.label.position.y += this.lift;
     this.label.parent?.worldToLocal(this.label.position);
     this.viewer.getWorldPosition(this.head);
     this.label.lookAt(this.head);
@@ -60,4 +65,11 @@ export class ItemLabel {
     this.timeLeft = seconds;
     this.label.visible = true;
   }
+}
+
+/** How high an item's top is above its base (its origin), in metres. */
+export function topOf(object: Object3D, box: Box3, base: Vector3): number {
+  box.setFromObject(object);
+  object.getWorldPosition(base);
+  return box.max.y - base.y;
 }
