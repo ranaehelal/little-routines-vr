@@ -13,7 +13,32 @@ The first version is built as a real game that can be played from start to finis
 
 ---
 
-## 1. Gameplay Flow
+## Design Update (after testing and autism research)
+
+Testing showed that fixed missions (toys, then books, then clothes) fight the child: if they pick up the T-shirt during the toys mission, the order breaks, and we should not block them. Autism research pointed the same way, so the flow below **replaces the fixed missions in section 1 and the "help after two mistakes" rule in section 3**.
+
+| Research finding | What the game does |
+| --- | --- |
+| VR training helps autistic children most with daily living skills (meta-analysis of 33 studies, Karami et al., 2021) | Tidying a room is exactly that kind of skill |
+| Choice inside a predictable routine raises engagement (Hunt, 2026; Ge et al., 2024) | The child picks **any** item; the game follows that item |
+| Prompting before errors (most-to-least, or a short delay then a prompt) gives fewer errors than waiting for mistakes (Libby et al., 2008; Cengher et al., 2015) | Help comes **before** a mistake: a short wait, then an arrow |
+
+**How it plays now:**
+1. **Start:** the card says "Good morning!" with a Let's Start button.
+2. **Playing:** the card hides, so the room stays clear. Help appears next to the item instead:
+   - pick up any item → a small label above it says where it goes ("Put it in the toy box");
+   - still holding it after **4 s** → an orange arrow bobs over the right place;
+   - let go in the wrong place → it glides back calmly, "Almost!", and the arrow shows the way;
+   - put away → a soft chime and a praise label over the place.
+3. **Fading:** each success without the arrow makes the next wait 1 s longer (up to 8 s); a mistake makes it short again.
+4. **End:** the card returns: "Amazing! We cleaned the whole room together!" with Play Again and Exit.
+5. **Tidy by pointing:** letting go while the hand's ray points at the right place counts, so the child does not have to walk.
+
+These studies are small (often 2 to 9 children). This is an educational game, not therapy.
+
+---
+
+## 1. Gameplay Flow (original plan)
 
 ### 01 — Welcome
 The child opens the game and sees the room and the companion character.
@@ -261,9 +286,9 @@ Each phase must work and be tested in the emulator before the next one starts.
 - [x] 14. Completion screen with Play Again and Exit
 
 ### Phase 5 — Adaptive Support
-- [x] 15. Feedback UI (praise on the card plus a soft chime; a calm "Almost!" when it goes back)
-- [x] 16. The three hint levels (card hint after one wrong place, an arrow after two; back to level 1 after every success)
-- [x] 17. Help button (shows the arrow over the current mission's place)
+- [x] 15. Feedback UI (a label over the item and the place, a soft chime, a calm "Almost!" when it goes back)
+- [x] 16. Help before mistakes (label when picked up, arrow after a short wait or right after a mistake; the wait grows with each unprompted success)
+- [x] 17. ~~Help button~~ replaced by help that appears by itself next to the item (see Design Update)
 - [ ] 18. Sound and lighting settings (plus reduced motion)
 - [ ] 19. The companion character
 

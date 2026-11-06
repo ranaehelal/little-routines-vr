@@ -21,7 +21,7 @@ export const RoomItem = createComponent('RoomItem', {
     help: 'Name of a scene node shown instead of this item once it is put away (e.g. folded clothes). Leave empty to move the item itself.',
   },
   isPlaced: { type: Types.Boolean, default: false, label: 'Put away' },
-  mistakes: { type: Types.Int8, default: 0, label: 'Wrong tries', help: 'Times it was let go in the wrong place.' },
+  mistakes: { type: Types.Int16, default: 0, label: 'Wrong tries', help: 'Times it was let go in the wrong place.' },
 });
 
 /** A storage place. Its drop zone is a box around the piece, a bit bigger than it. */
