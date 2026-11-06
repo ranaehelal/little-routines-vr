@@ -1,0 +1,21 @@
+# The companion's voice lines: file name | what it says.
+# Edit a line, then run:  npm run voice            (all lines)
+#                    or:  npm run voice -- welcome (one line)
+welcome|Good morning! Are you ready to clean your room?
+done|Amazing! We cleaned the whole room together!
+put-toy-box|Put it in the toy box.
+put-bookshelf|Put it on the bookshelf.
+put-wardrobe|Put it in the wardrobe.
+follow-arrow|Follow the arrow.
+almost|Almost! Let's try again.
+try-this|Try this one!
+praise-1|Well done!
+praise-2|Great job!
+praise-3|You did it!
+praise-4|Nice one!
+item-teddy-bear|Teddy bear!
+item-building-blocks|Building blocks!
+item-story-book|Story book!
+item-notebook|Notebook!
+item-t-shirt|T-shirt!
+item-trousers|Trousers!

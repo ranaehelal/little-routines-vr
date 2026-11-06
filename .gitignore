@@ -51,3 +51,6 @@ pids/
 .cursor/
 .codex/
 .agents/
+
+# Python setup for the voice script (npm run voice)
+scripts/.tts-venv/
