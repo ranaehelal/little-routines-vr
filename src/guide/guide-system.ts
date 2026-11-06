@@ -8,7 +8,7 @@
  *   points at the right place. The wait grows a little after each success
  *   without the arrow (fading), and goes back to short after a mistake;
  * - not sure where to start: after a while without picking anything up, the
- *   arrow points at the nearest item that is still out.
+ *   arrow points at one of the nearest items still out, picked at random.
  * No timers on the child, no points lost, no harsh sounds.
  */
 
@@ -24,6 +24,7 @@ import { itemLine, PLACE_LINES, PLACE_NAMES, PRAISE, PRAISE_LINES } from './word
 const FIRST_WAIT = 4; // seconds holding an item before the arrow helps
 const WAIT_STEP = 1; // added after each success without the arrow
 const LONGEST_WAIT = 8;
+const NEARBY_CHOICES = 3; // the idle hint picks one of this many nearest items
 const IDLE_WAIT = 4; // seconds without holding anything before pointing at an item
 const PRAISE_SECONDS = 2;
 const ALMOST_SECONDS = 3;
@@ -47,6 +48,8 @@ export class GuideSystem extends createSystem({
   private seenMistakes = new Map<Entity, number>();
   private praiseIndex = 0;
   private spot = new Vector3();
+  private choices: Entity[] = []; // reused lists for the idle hint
+  private distances: number[] = [];
   private head = new Vector3();
   private itemSpot = new Vector3();
 
@@ -111,7 +114,7 @@ export class GuideSystem extends createSystem({
     } else {
       // Not holding anything for a while: point at an item to start with
       this.idleTime += delta;
-      if (this.idleTime >= IDLE_WAIT && !this.idleHintShown) this.pointToNearestItem();
+      if (this.idleTime >= IDLE_WAIT && !this.idleHintShown) this.pointToNearbyItem();
     }
 
     for (const item of this.queries.items.entities) {
@@ -144,24 +147,43 @@ export class GuideSystem extends createSystem({
     this.voice()?.say('almost', this.placeLine(item));
   }
 
-  /** Idle help: arrow and label over the nearest item still out. */
-  private pointToNearestItem(): void {
+  /** Idle help: arrow and label over one of the nearest items still out, picked at random. */
+  private pointToNearbyItem(): void {
+    const count = this.findNearestItems(NEARBY_CHOICES);
+    const pick = this.choices[Math.floor(Math.random() * count)];
+    if (!pick?.object3D) return;
+    this.idleHintShown = true;
+    this.arrow.showAboveItem(pick.object3D);
+    this.label.follow(pick.object3D, 'Try this one!', this.nameOf(pick));
+    this.voice()?.say('try-this', itemLine(this.nameOf(pick)));
+  }
+
+  /**
+   * Put the `how many` items still out that are nearest the child at the start
+   * of this.choices, nearest first. Returns how many there are (fewer if
+   * fewer items are left).
+   */
+  private findNearestItems(howMany: number): number {
+    // Every item still out, with how far it is from the child
     this.player.head.getWorldPosition(this.head);
-    let nearest: Entity | undefined;
-    let best = Infinity;
+    this.choices.length = 0;
+    this.distances.length = 0;
     for (const item of this.queries.items.entities) {
       if (item.getValue(RoomItem, 'isPlaced') || !item.object3D) continue;
-      const distance = item.object3D.getWorldPosition(this.itemSpot).distanceToSquared(this.head);
-      if (distance < best) {
-        best = distance;
-        nearest = item;
-      }
+      this.choices.push(item);
+      this.distances.push(item.object3D.getWorldPosition(this.itemSpot).distanceToSquared(this.head));
     }
-    if (!nearest?.object3D) return;
-    this.idleHintShown = true;
-    this.arrow.showAboveItem(nearest.object3D);
-    this.label.follow(nearest.object3D, 'Try this one!', this.nameOf(nearest));
-    this.voice()?.say('try-this', itemLine(this.nameOf(nearest)));
+    // Bring the nearest ones to the front, one at a time
+    const count = Math.min(howMany, this.choices.length);
+    for (let place = 0; place < count; place++) {
+      let nearest = place;
+      for (let other = place + 1; other < this.choices.length; other++) {
+        if (this.distances[other] < this.distances[nearest]) nearest = other;
+      }
+      [this.choices[place], this.choices[nearest]] = [this.choices[nearest], this.choices[place]];
+      [this.distances[place], this.distances[nearest]] = [this.distances[nearest], this.distances[place]];
+    }
+    return count;
   }
 
   private pointToPlace(item: Entity): void {
