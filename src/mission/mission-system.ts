@@ -32,11 +32,6 @@ export class MissionSystem extends createSystem({
 
     this.onClick('start-button', () => this.startTidying());
     this.onClick('next-button', () => this.startWashing());
-    // DEV ONLY: a button that finishes the room in one tap (hidden in the built game)
-    this.onClick('skip-button', () => {
-      this.startTidying();
-      this.world.getSystem(PlacementSystem)?.putAllAway();
-    });
     this.onClick('again-button', () => {
       this.backToBedroom();
       this.startTidying();
@@ -62,13 +57,6 @@ export class MissionSystem extends createSystem({
 
   update(): void {
     if (this.state === 'tidying' && this.allPutAway()) this.roomDone();
-  }
-
-  /** DEV ONLY (src/dev/skip-room.ts): skip the welcome and the room, go straight to washing. */
-  devJumpToWashing(): void {
-    this.world.getSystem(PlacementSystem)?.putAllAway();
-    this.world.getSystem(GuideSystem)?.stop();
-    this.startWashing();
   }
 
   private showWelcome(): void {
@@ -140,7 +128,6 @@ export class MissionSystem extends createSystem({
     this.setText('message', screen.message);
     if (screen.button) this.setText('next-label', screen.button);
     this.show('start-button', buttons === 'start');
-    this.show('skip-button', buttons === 'start' && import.meta.env.DEV);
     this.show('next-button', buttons === 'next');
     this.show('again-button', buttons === 'end');
     this.show('end-button', buttons === 'end');

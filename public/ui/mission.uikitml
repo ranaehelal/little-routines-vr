@@ -102,9 +102,6 @@
       <Play class="button-icon"></Play>
       <div class="button-label">Let's Start!</div>
     </div>
-    <div id="skip-button" class="button quiet" style="display: none">
-      <div class="button-label quiet-text">Skip room (dev)</div>
-    </div>
     <div id="next-button" class="button go" style="display: none">
       <Play class="button-icon"></Play>
       <div id="next-label" class="button-label">Next</div>
