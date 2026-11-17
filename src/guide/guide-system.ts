@@ -12,8 +12,7 @@
  * No timers on the child, no points lost, no harsh sounds.
  */
 
-import { AudioUtils, createSystem, Grabbed, Object3D, UIKitMLAsset, Vector3, type Entity } from '@iwsdk/core';
-import { Robot } from '../robot-component.js';
+import { createSystem, Grabbed, Object3D, UIKitMLAsset, Vector3, type Entity } from '@iwsdk/core';
 import { placeFor } from '../tidy/places.js';
 import { Destination, RoomItem } from '../tidy/room-item.js';
 import { HintArrow } from './hint-arrow.js';
@@ -33,7 +32,6 @@ export class GuideSystem extends createSystem({
   items: { required: [RoomItem] },
   held: { required: [RoomItem, Grabbed] },
   places: { required: [Destination] },
-  robot: { required: [Robot] },
 }) {
   private arrow!: HintArrow;
   private label!: ItemLabel;
@@ -99,6 +97,21 @@ export class GuideSystem extends createSystem({
     this.arrow.hide();
   }
 
+  /** For other tasks (like washing hands): the label over something. */
+  showLabel(object: Object3D, line1: string, line2: string): void {
+    this.label.follow(object, line1, line2);
+  }
+
+  /** For other tasks: the arrow over something. */
+  pointAt(object: Object3D): void {
+    this.arrow.showAboveItem(object);
+  }
+
+  hideHelp(): void {
+    this.arrow.hide();
+    this.label.hide();
+  }
+
   update(delta: number): void {
     this.arrow.step(delta);
     this.label.step(delta);
@@ -131,9 +144,8 @@ export class GuideSystem extends createSystem({
     this.wait = this.arrowShown ? FIRST_WAIT : Math.min(LONGEST_WAIT, this.wait + WAIT_STEP);
     this.arrow.hide();
     this.arrowShown = false;
-    this.chime();
     const praise = PRAISE[this.praiseIndex++ % PRAISE.length];
-    this.voice()?.say(praise.line);
+    this.voice()?.say('sfx/chime', praise.line); // chime first, then the praise
     if (this.placeTop(item)) this.label.showAt(this.spot, praise.text, `${this.nameOf(item)} put away`, PRAISE_SECONDS);
   }
 
@@ -198,10 +210,6 @@ export class GuideSystem extends createSystem({
     place.object3D.getWorldPosition(this.spot);
     this.spot.y += place.getVectorView(Destination, 'size')[1];
     return true;
-  }
-
-  private chime(): void {
-    for (const robot of this.queries.robot.entities) AudioUtils.play(robot);
   }
 
   private nameOf(item: Entity): string {

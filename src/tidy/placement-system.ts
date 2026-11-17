@@ -83,6 +83,18 @@ export class PlacementSystem extends createSystem({
     this.spotsUsed.clear();
   }
 
+  /** Put every item away at once (used by the dev shortcut in src/dev/). */
+  putAllAway(): void {
+    for (const item of this.queries.items.entities) {
+      if (item.getValue(RoomItem, 'isPlaced')) continue;
+      const place = placeFor(item, this.queries.places.entities);
+      if (!place) continue;
+      const spot = this.spotsUsed.get(place) ?? 0;
+      this.spotsUsed.set(place, spot + 1);
+      putAway(item, place, spot, this.tidyVersions.get(item) ?? null);
+    }
+  }
+
   /** A new game: every item to a random spot, which becomes its home. */
   scatter(): void {
     scatterItems(this.queries.items.entities, this.queries.spots.entities, this.queries.places.entities, (item, spot) =>

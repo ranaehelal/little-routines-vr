@@ -1105,6 +1105,291 @@
     },
     {
       "components": {
+        "com.iwsdk.components.LocomotionEnvironment": {
+          "type": "static"
+        }
+      },
+      "content": {
+        "asset": "bathroom-room",
+        "castShadow": true,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "bathroom",
+      "name": "Bathroom sink",
+      "transform": {
+        "position": [
+          12,
+          0,
+          -1
+        ],
+        "rotationDeg": [
+          0,
+          -90,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "RayInteractable": {}
+      },
+      "content": {
+        "asset": "towel-rack",
+        "castShadow": true,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "towel",
+      "name": "Towel rack",
+      "transform": {
+        "position": [
+          13.25,
+          0.95,
+          -2.74
+        ],
+        "rotationDeg": [
+          0,
+          180,
+          0
+        ]
+      }
+    },
+    {
+      "components": {
+        "AudioSource": {
+          "autoplay": false,
+          "loop": true,
+          "positional": true,
+          "src": "./audio/water-loop.mp3",
+          "volume": 0.5
+        }
+      },
+      "content": {
+        "asset": "water-stream",
+        "castShadow": false,
+        "receiveShadow": true,
+        "type": "asset"
+      },
+      "id": "water-stream",
+      "name": "Water Stream",
+      "transform": {
+        "position": [
+          12.55,
+          1.22,
+          -2.62
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "hand-right",
+        "castShadow": false,
+        "receiveShadow": false,
+        "type": "asset"
+      },
+      "id": "hand-right",
+      "name": "Cartoon Hand Right",
+      "transform": {
+        "position": [
+          12.55,
+          1.1,
+          -2.2
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "content": {
+        "asset": "hand-left",
+        "castShadow": false,
+        "receiveShadow": false,
+        "type": "asset"
+      },
+      "id": "hand-left",
+      "name": "Cartoon Hand Left",
+      "transform": {
+        "position": [
+          12.55,
+          1.1,
+          -2.2
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
+        "RayInteractable": {}
+      },
+      "content": {
+        "asset": "touch-zone",
+        "castShadow": false,
+        "receiveShadow": false,
+        "type": "asset"
+      },
+      "id": "bath-tap",
+      "name": "Touch: tap",
+      "transform": {
+        "position": [
+          12.55,
+          1.27,
+          -2.72
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.2,
+          0.2,
+          0.2
+        ]
+      }
+    },
+    {
+      "components": {
+        "RayInteractable": {}
+      },
+      "content": {
+        "asset": "touch-zone",
+        "castShadow": false,
+        "receiveShadow": false,
+        "type": "asset"
+      },
+      "id": "bath-soap",
+      "name": "Touch: soap",
+      "transform": {
+        "position": [
+          12.87,
+          1.17,
+          -2.68
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.16,
+          0.2,
+          0.16
+        ]
+      }
+    },
+    {
+      "components": {
+        "RayInteractable": {}
+      },
+      "content": {
+        "asset": "touch-zone",
+        "castShadow": false,
+        "receiveShadow": false,
+        "type": "asset"
+      },
+      "id": "bath-basin",
+      "name": "Touch: basin (rub hands here)",
+      "transform": {
+        "position": [
+          12.55,
+          1.02,
+          -2.58
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          0.2,
+          0.4
+        ]
+      }
+    },
+    {
+      "components": {
+        "RayInteractable": {}
+      },
+      "content": {
+        "asset": "touch-zone",
+        "castShadow": false,
+        "receiveShadow": false,
+        "type": "asset"
+      },
+      "id": "bath-towel",
+      "name": "Touch: towel",
+      "transform": {
+        "position": [
+          13.25,
+          1.08,
+          -2.68
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.55,
+          0.32,
+          0.16
+        ]
+      }
+    },
+    {
+      "id": "bathroom-start",
+      "name": "Bathroom: where the child stands",
+      "transform": {
+        "position": [
+          12.55,
+          0,
+          -1.85
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "id": "bathroom-card-spot",
+      "name": "Bathroom: where the card shows",
+      "transform": {
+        "position": [
+          11.8,
+          1.55,
+          -2.35
+        ],
+        "rotationDeg": [
+          0,
+          55,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    {
+      "components": {
         "RayInteractable": {}
       },
       "content": {

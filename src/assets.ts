@@ -14,6 +14,8 @@ import { createRug } from './scene-assets/room/rug.scene-asset.js';
 import { createToyBox } from './scene-assets/room/toy-box.scene-asset.js';
 import { createWardrobe } from './scene-assets/room/wardrobe.scene-asset.js';
 import { createHintArrow } from './scene-assets/hint-arrow.scene-asset.js';
+import { createTouchZone } from './scene-assets/bathroom/touch-zone.scene-asset.js';
+import { createWaterStream } from './scene-assets/bathroom/water-stream.scene-asset.js';
 
 const publicAssetUrl = (filePath: string): string =>
   `${import.meta.env.BASE_URL}${filePath.replace(/^\/+/u, '')}`;
@@ -50,6 +52,12 @@ export default defineAssets({
   bookshelf: createBookshelf(),
   wardrobe: createWardrobe(),
   'hint-arrow': createHintArrow(),
+  'bathroom-room': model('bathroom-room.glb', 'Pastel Bathroom (Grab3D, CC0)'),
+  'towel-rack': model('towel-rack.glb', 'Towel rack (Quaternius, CC0)'),
+  'hand-left': model('hand-left.glb', 'Cartoon Hand Left (Anastasiia Ku, CC-BY)'),
+  'hand-right': model('hand-right.glb', 'Cartoon Hand Right (Anastasiia Ku, CC-BY)'),
+  'water-stream': createWaterStream(),
+  'touch-zone': createTouchZone(),
   // Items the child tidies up (placeholder models, see public/models/CREDITS.md)
   'teddy-bear': model('teddy-bear.glb', 'Teddy Bear'),
   'building-blocks': model('building-blocks.glb', 'Building Blocks'),

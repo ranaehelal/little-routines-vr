@@ -19,3 +19,10 @@ item-story-book|Story book!
 item-notebook|Notebook!
 item-t-shirt|T-shirt!
 item-trousers|Trousers!
+wash-intro|Now let's wash our hands!
+wash-tap-on|Turn on the tap.
+wash-soap|Now take some soap.
+wash-rinse|Rub your hands under the water.
+wash-tap-off|Turn off the tap.
+wash-towel|Dry your hands with the towel.
+wash-done|All done! Your room is tidy and your hands are clean!

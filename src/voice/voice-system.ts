@@ -1,7 +1,8 @@
 /**
- * The companion's voice. Plays the recorded lines in public/audio/voice/
- * one after another, so they never talk over each other.
- * Make or change the recordings with `npm run voice` (scripts/voice-lines.txt).
+ * Every short sound in the game goes through here, one at a time, so two
+ * sounds never play together: the companion's lines (public/audio/voice/,
+ * made with `npm run voice`) and sound effects ("sfx/..." in public/audio/sfx/).
+ * Only the running water plays on its own, and it goes quiet while we speak.
  */
 
 import { AudioUtils, createSystem, type Entity } from '@iwsdk/core';
@@ -26,6 +27,11 @@ export class VoiceSystem extends createSystem({}) {
     this.queue.push(...lines);
   }
 
+  /** Is a line or sound playing (or waiting) right now? */
+  isBusy(): boolean {
+    return this.current !== undefined || this.queue.length > 0;
+  }
+
   quiet(): void {
     if (this.current?.active) AudioUtils.stop(this.current);
     this.current = undefined;
@@ -47,8 +53,13 @@ export class VoiceSystem extends createSystem({}) {
     }
     const next = this.queue.shift();
     if (!next) return;
-    this.current = AudioUtils.createOneShot(this.world, `${import.meta.env.BASE_URL}audio/voice/${next}.mp3`);
+    this.current = AudioUtils.createOneShot(this.world, `${import.meta.env.BASE_URL}audio/${pathOf(next)}.mp3`);
     this.started = false;
     this.waited = 0;
   }
+}
+
+/** "welcome" -> voice/welcome, "sfx/chime" stays as it is. */
+function pathOf(name: string): string {
+  return name.includes('/') ? name : `voice/${name}`;
 }
