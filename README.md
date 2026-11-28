@@ -81,4 +81,4 @@ Placeholder and generated models, their authors and licences are listed in [`pub
 
 ## Project status and next steps
 
-The tidy-room game and the handwashing stage are implemented. [PLAN.md](PLAN.md) tracks completed and remaining phases (sound/light settings, companion polish, final headset testing); [IDEAS.md](IDEAS.md) collects possible next routines and improvements. Development is currently verified in the browser emulator; a physical Quest pass is still outstanding.
+The tidy-room game and the handwashing stage are implemented. [PLAN.md](PLAN.md) tracks completed and remaining phases (sound/light settings, companion polish, final headset testing). Development is currently verified in the browser emulator; a physical Quest pass is still outstanding.
